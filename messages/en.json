@@ -9,7 +9,6 @@
       "shippingInfo": "Shipping",
       "returns": "Returns",
       "privacy": "Privacy",
-      "trackOrder": "Track Order",
       "terms": "Terms of Sale",
       "menu": "Menu"
     },
@@ -210,9 +209,6 @@
     },
     "shipping": {
       "title": "Shipping Method",
-      "standard": "Standard Shipping",
-      "express": "Express Shipping",
-      "pickup": "Parcel Locker Pickup",
       "free": "Free",
       "deliveryTime": "{range} {upper, plural, one {business day} other {business days}}",
       "unavailable": "Delivery methods could not be loaded. Please refresh the page or contact us."
@@ -263,7 +259,10 @@
     "summary": {
       "show": "Show order summary",
       "hide": "Hide order summary"
-    }
+    },
+    "submitCod": "Place order",
+    "placingOrder": "Placing your order…",
+    "codPayment": "You pay the DPD courier when your parcel arrives."
   },
   "confirmation": {
     "title": "Thank you for your order!",
@@ -281,7 +280,8 @@
     "deliveryMethod": "Delivery method",
     "pickupPoint": "Parcel locker",
     "deliveryAddress": "Delivery address",
-    "pickupCode": "Code: {code}"
+    "pickupCode": "Code: {code}",
+    "codMessage": "Your order has been received and we've emailed you a confirmation. Please have {total} ready for the DPD courier: you pay when the parcel arrives."
   },
   "newsletter": {
     "title": "Join the LunaBaby Family",
@@ -312,19 +312,19 @@
     "items": [
       {
         "question": "How do I place an order?",
-        "answer": "Ordering is simple: choose a bundle, add it to your cart and follow the steps at checkout. Enter your delivery details, pick a shipping method and pay. You'll get an email confirming your order, and we'll send a tracking number as soon as your parcel is on its way."
+        "answer": "Ordering is simple: choose a bundle, add it to your cart and follow the steps at checkout. Enter your delivery details, pick a shipping method and pay. You'll get an email confirming your order, and we'll let you know as soon as your parcel is on its way."
       },
       {
         "question": "What payment methods do you accept?",
-        "answer": "Payments are processed by Stripe. We accept Visa, Mastercard, Maestro and American Express cards, as well as Apple Pay, Google Pay, Revolut Pay and PayPal. Your card details never pass through our servers."
+        "answer": "Online payments are handled by Stripe. We accept Visa, Mastercard, Maestro and American Express cards, plus Apple Pay, Google Pay, Revolut Pay and PayPal. Your card details never pass through our servers. If you choose \"DPD Cash on Delivery\", you pay the DPD courier when the parcel arrives."
       },
       {
         "question": "How long does delivery take?",
-        "answer": "Standard delivery within Croatia usually takes 3–5 business days; express and parcel locker delivery take 1–2 business days. Orders placed by 2:00 PM on a business day ship the same day. Exact times for each method are on our Shipping page."
+        "answer": "Delivery by DPD or to a BOX NOW parcel locker within Croatia usually takes 1–2 business days. Orders placed by 2:00 PM on a business day ship the same day. Exact times for each method are shown at checkout and on our Shipping page."
       },
       {
         "question": "How much does shipping cost?",
-        "answer": "The shipping cost depends on the method you choose and is always shown at checkout before you pay. For orders over €50, standard delivery and parcel locker pickup are free. All prices are listed on our Shipping page."
+        "answer": "The shipping cost depends on the method you choose and is always shown at checkout before you pay. Shipping is free on orders over €50. All prices are listed on our Shipping page."
       },
       {
         "question": "Do you ship internationally?",
@@ -361,7 +361,7 @@
     },
     "deliveryAreas": {
       "title": "Delivery Areas",
-      "description": "We deliver throughout the Republic of Croatia, including the islands. Delivery to the islands may take 1–2 business days longer than stated. For island addresses we recommend standard delivery, as express delivery is limited to the mainland.",
+      "description": "We deliver throughout Croatia, including the islands. Island deliveries may take 1–2 business days longer than the times shown.",
       "international": "Delivery to other countries isn't available yet. Subscribe to our newsletter and we'll let you know when that changes."
     },
     "packaging": {
@@ -369,8 +369,8 @@
       "description": "We pack every order with care so it arrives undamaged. Our boxes are designed so the bundle is ready to give as a gift, with no extra wrapping needed."
     },
     "tracking": {
-      "title": "Shipment Tracking",
-      "description": "Once your order ships, you'll receive an email with a tracking number. You can also check your order status on our Track Order page."
+      "title": "Shipping updates",
+      "description": "We'll email you once your order ships. If you have an account, you can also see your order status in your profile."
     }
   },
   "returnsPage": {
@@ -590,10 +590,6 @@
       "title": "Privacy | LunaBaby",
       "description": "LunaBaby privacy policy. Learn how we protect your personal data."
     },
-    "orderLookup": {
-      "title": "Track Order | LunaBaby",
-      "description": "Track the status of your order."
-    },
     "signin": {
       "title": "Sign In | LunaBaby",
       "description": "Sign in to your LunaBaby account."
@@ -711,20 +707,6 @@
     "statusCancelled": "Cancelled",
     "statusRefunded": "Refunded"
   },
-  "orderLookup": {
-    "title": "Track Your Order",
-    "description": "Enter your email and order number to check your order status.",
-    "email": "Email Address",
-    "orderNumber": "Order Number (e.g. LB-20260324-XXXXX)",
-    "emailPlaceholder": "email@example.com",
-    "search": "Find Order",
-    "searching": "Searching...",
-    "notFound": "Order not found. Please check your details and try again.",
-    "errors": {
-      "required": "This field is required",
-      "invalidEmail": "Please enter a valid email address"
-    }
-  },
   "admin": {
     "dashboard": {
       "title": "Dashboard",
@@ -755,7 +737,23 @@
       "total": "Total",
       "noOrders": "No orders found.",
       "orderDetail": "Order Detail",
-      "orderNotFound": "Order not found."
+      "orderNotFound": "Order not found.",
+      "cod": {
+        "title": "Cash on delivery",
+        "collect": "The DPD courier collects {total} on delivery. Marking the order delivered records it as paid.",
+        "collected": "The amount was collected on delivery."
+      },
+      "receipts": {
+        "title": "Fiscal receipts",
+        "none": "A receipt is issued once the order is paid.",
+        "sale": "Receipt",
+        "storno": "Storno",
+        "testEnv": "test",
+        "pending": "Waiting for the Tax Administration (attempts: {attempts})",
+        "download": "Download PDF",
+        "stornoButton": "Cancel receipt (storno)",
+        "stornoConfirm": "Issue a cancellation (storno) receipt? The customer gets it by email. Refund the money separately in Stripe."
+      }
     },
     "bundles": {
       "title": "Bundles",
@@ -945,7 +943,7 @@
     "payment": {
       "title": "Payment",
       "paragraphs": [
-        "You pay online when you order. Payments are processed by Stripe, a licensed payment service provider. You can pay by card (Visa, Mastercard, Maestro, American Express), Apple Pay, Google Pay, Revolut Pay or PayPal. Which methods are available may depend on your device and browser.",
+        "You pay online when you order or, if you choose \"DPD Cash on Delivery\", to the DPD courier when the parcel arrives. Online payments are processed by Stripe, a licensed payment service provider. You can pay by card (Visa, Mastercard, Maestro, American Express), Apple Pay, Google Pay, Revolut Pay or PayPal. Which methods are available may depend on your device and browser.",
         "You enter your card details directly on Stripe's secure page. They never pass through our servers and we don't store them.",
         "Your payment is taken when you pay. If we can't deliver your order, we refund the full amount to the same payment method."
       ]

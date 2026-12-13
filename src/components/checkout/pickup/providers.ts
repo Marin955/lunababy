@@ -28,13 +28,6 @@ export const PICKUP_PROVIDERS: PickupProvider[] = [
     finderUrl: 'https://boxnow.hr/',
     hasWidget: Boolean(BOXNOW_PARTNER_ID),
   },
-  {
-    // No public embeddable picker for GLS in Croatia; ParcelShop API access is owner input O6.
-    id: 'gls',
-    label: 'GLS',
-    finderUrl: 'https://gls-group.com/HR/hr/gls-points/',
-    hasWidget: false,
-  },
 ];
 
 export function getPickupProvider(id: PickupProviderId): PickupProvider {
@@ -42,5 +35,6 @@ export function getPickupProvider(id: PickupProviderId): PickupProvider {
 }
 
 export function providerLabel(id: string): string {
-  return PICKUP_PROVIDERS.find((p) => p.id === id)?.label ?? id;
+  // Older orders may name a network we no longer offer (GLS).
+  return PICKUP_PROVIDERS.find((p) => p.id === id)?.label ?? id.toUpperCase();
 }

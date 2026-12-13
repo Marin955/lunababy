@@ -19,12 +19,11 @@ module Admin
     end
 
     def show
-      order = Order.includes(:order_items, :shipment, :order_status_transitions)
+      order = Order.includes(:order_items, :shipment, :order_status_transitions, :fiscal_receipts)
                    .find_by!(order_number: params[:order_number])
 
-      render json: {
-        data: order.as_json(include: [ :order_items, :shipment, :order_status_transitions ])
-      }
+      data = order.as_json(include: [ :order_items, :shipment, :order_status_transitions ])
+      render json: { data: data.merge("fiscal_receipts" => receipts_json(order)) }
     rescue ActiveRecord::RecordNotFound
       render_not_found("Order not found")
     end
@@ -49,6 +48,9 @@ module Admin
           note: params[:note]
         )
       end
+
+      # Cash on delivery: the courier collected the money, so the order is paid (and gets its receipt).
+      OrderPayment.cash_collected!(order) if new_status == "delivered"
 
       audit_log!(action: "order.status_changed", target: order,
                  changes: { from: old_status, to: new_status })
@@ -95,7 +97,38 @@ module Admin
       render_not_found("Order not found")
     end
 
+    # Cancels the order's receipt with a storno receipt (after a refund or a
+    # cancelled paid order). Issued, sent to CIS and emailed in the background.
+    def storno_receipt
+      order = Order.find_by!(order_number: params[:order_number])
+      receipt = order.sale_receipt
+      return render json: { error: "This order has no receipt to cancel" }, status: :unprocessable_entity unless receipt
+      return render json: { error: "The receipt is already cancelled" }, status: :unprocessable_entity if receipt.storno
+
+      StornoFiscalReceiptJob.perform_later(receipt.id)
+      audit_log!(action: "order.receipt_storno", target: order, changes: { receipt: receipt.number })
+      render json: { data: { queued: true } }, status: :accepted
+    rescue ActiveRecord::RecordNotFound
+      render_not_found("Order not found")
+    end
+
+    def receipt_pdf
+      order = Order.find_by!(order_number: params[:order_number])
+      receipt = order.fiscal_receipts.find(params[:receipt_id])
+      pdf = Fiscal::ReceiptPdf.new(receipt)
+      send_data pdf.render, filename: pdf.filename, type: "application/pdf", disposition: "attachment"
+    rescue ActiveRecord::RecordNotFound
+      render_not_found("Receipt not found")
+    end
+
     private
+
+    def receipts_json(order)
+      order.fiscal_receipts.sort_by(&:issued_at).map do |r|
+        r.as_json(only: %i[id kind number status jir zki total payment_code issued_at fiscalized_at emailed_at
+                           attempts last_error environment late_delivery]).merge("number" => r.number)
+      end
+    end
 
     def apply_filters(scope)
       scope = scope.where(status: params[:status]) if params[:status].present?

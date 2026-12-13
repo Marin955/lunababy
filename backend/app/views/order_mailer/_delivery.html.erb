@@ -15,3 +15,11 @@
     <%= @order.shipping_street %>, <%= @order.shipping_postal_code %> <%= @order.shipping_city %>
   <% end %>
 </p>
+<% if @order.pay_by_cash_on_delivery? && @order.payment_unpaid? %>
+  <p>
+    <strong><%= en ? "Payment:" : "Plaćanje:" %></strong>
+    <%= en ? "cash on delivery. Please have" : "pouzećem. Pripremite" %>
+    <strong><%= number_to_currency(@order.total / 100.0, unit: "€") %></strong>
+    <%= en ? "ready for the DPD courier." : "za DPD kurira." %>
+  </p>
+<% end %>

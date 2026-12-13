@@ -151,3 +151,40 @@ export async function updateAdminPromoCode(
 }
 
 export type { AdminBundle, AdminPromoCode };
+
+export interface AdminFiscalReceipt {
+  id: string;
+  kind: 'sale' | 'storno';
+  number: string;
+  status: 'pending' | 'fiscalized';
+  jir: string | null;
+  zki: string;
+  total: number; // cents, negative for a storno
+  payment_code: string;
+  issued_at: string;
+  fiscalized_at: string | null;
+  emailed_at: string | null;
+  attempts: number;
+  last_error: string | null;
+  environment: 'test' | 'production';
+  late_delivery: boolean;
+}
+
+export async function stornoReceipt(orderNumber: string, token: string): Promise<void> {
+  await api.post(`/admin/orders/${orderNumber}/storno_receipt`, {}, { token });
+}
+
+// The admin API needs the bearer token, so the PDF is fetched and saved from a blob.
+export async function downloadReceiptPdf(orderNumber: string, receipt: AdminFiscalReceipt, token: string) {
+  const base = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+  const res = await fetch(`${base}/admin/orders/${orderNumber}/receipts/${receipt.id}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error(`Receipt download failed (${res.status})`);
+  const url = URL.createObjectURL(await res.blob());
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `racun-${receipt.number.replaceAll('/', '-')}.pdf`;
+  link.click();
+  URL.revokeObjectURL(url);
+}

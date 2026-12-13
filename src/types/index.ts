@@ -79,6 +79,8 @@ export interface ShippingMethod {
   free_threshold: number | null;
   /** The customer must choose a parcel locker for this method. */
   requires_pickup_point: boolean;
+  /** Paid to the courier on delivery (pouzeće), not online. */
+  cash_on_delivery: boolean;
 }
 
 // Order
@@ -87,6 +89,7 @@ export interface Order {
   order_number: string;
   status: OrderStatus;
   payment_status: PaymentStatus;
+  payment_method: PaymentMethod;
   paid_at: string | null;
   customer_email: string;
   customer_name: string;
@@ -101,12 +104,14 @@ export interface Order {
   shipping_address: ShippingAddress;
   pickup_point: OrderPickupPoint | null;
   items: OrderItem[];
-  shipping_method: { slug: string; name: string; price: number; requires_pickup_point: boolean };
+  shipping_method: { slug: string; name: string; price: number; requires_pickup_point: boolean; cash_on_delivery: boolean };
   promo_code: { code: string; discount_type: string; value: number } | null;
   shipment: Shipment | null;
 }
 
 export type PaymentStatus = 'unpaid' | 'paid' | 'expired' | 'refunded';
+
+export type PaymentMethod = 'card' | 'cash_on_delivery';
 
 export type OrderStatus =
   | 'pending'

@@ -18,5 +18,12 @@ FactoryBot.define do
       name_en { "Parcel Locker Pickup" }
       requires_pickup_point { true }
     end
+
+    trait :cash_on_delivery do
+      slug { "dpd-cod" }
+      name_hr { "Plaćanje pouzećem DPD" }
+      name_en { "DPD Cash on Delivery" }
+      cash_on_delivery { true }
+    end
   end
 end

@@ -1,0 +1,9 @@
+<h1>Računi bez JIR-a</h1>
+<p>Ovi računi još nisu potvrđeni u Poreznoj upravi (CIS). Zakonski rok za naknadnu dostavu su 2 radna dana od prekida veze.
+   Sustav ih i dalje pokušava poslati svakih 10 minuta; provjerite certifikat, postavke i dostupnost CIS-a.</p>
+<ul>
+  <% @receipts.each do |r| %>
+    <li><strong><%= r.number %></strong> (narudžba <%= r.order.order_number %>), izdan <%= Fiscal::Format.local(r.issued_at).strftime("%d.%m.%Y. %H:%M") %>,
+        pokušaja: <%= r.attempts %>, zadnja greška: <%= r.last_error.presence || "-" %></li>
+  <% end %>
+</ul>

@@ -1,0 +1,16 @@
+<% en = @locale == "en" %>
+<% if @receipt.storno_kind? %>
+  <h1><%= en ? "Cancellation receipt" : "Storno računa" %></h1>
+  <p><%= en ? "Hi" : "Poštovani/a" %> <%= @order.customer_name %>,</p>
+  <p><%= en ? "Attached is the receipt cancelling receipt" : "U privitku je storno računa br." %> <strong><%= @receipt.original_receipt.number %></strong>
+     <%= en ? "for order" : "za narudžbu" %> <strong><%= @order.order_number %></strong>.</p>
+<% else %>
+  <h1><%= en ? "Your receipt" : "Vaš račun" %></h1>
+  <p><%= en ? "Hi" : "Poštovani/a" %> <%= @order.customer_name %>,</p>
+  <p><%= en ? "Thank you for your purchase. Your receipt" : "hvala na kupnji. Račun br." %> <strong><%= @receipt.number %></strong>
+     <%= en ? "for order" : "za narudžbu" %> <strong><%= @order.order_number %></strong> <%= en ? "is attached as a PDF." : "nalazi se u privitku (PDF)." %></p>
+<% end %>
+<p><%= en ? "Total" : "Ukupno" %>: <strong><%= number_to_currency(@receipt.total / 100.0, unit: "€") %></strong></p>
+<p>ZKI: <%= @receipt.zki %><br>JIR: <%= @receipt.jir.presence || (en ? "to be confirmed by the Tax Administration" : "naknadno dostavljen Poreznoj upravi") %></p>
+<p><a href="<%= @receipt.verification_url %>"><%= en ? "Check this receipt with the Tax Administration" : "Provjerite račun kod Porezne uprave" %></a></p>
+<p>Luna Baby <%= en ? "Team" : "tim" %></p>

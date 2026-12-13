@@ -18,3 +18,8 @@ production:
     class: ScheduleReviewRequestsJob
     queue: default
     schedule: every day at 10am
+  # Fiscal receipts CIS has not confirmed yet (naknadna dostava, 48 h limit).
+  retry_fiscal_receipts:
+    class: RetryFiscalReceiptsJob
+    queue: default
+    schedule: every 10 minutes

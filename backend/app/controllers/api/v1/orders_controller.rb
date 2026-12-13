@@ -39,6 +39,12 @@ module Api
           return render json: { data: serialize_order(order.reload), checkout_url: nil }, status: :created
         end
 
+        # Pouzeće: the customer pays the courier, so the order is confirmed without Stripe.
+        if order.pay_by_cash_on_delivery?
+          OrderPayment.confirm_cash_on_delivery!(order)
+          return render json: { data: serialize_order(order.reload), checkout_url: nil }, status: :created
+        end
+
         checkout_url = begin
           StripeCheckout.new(order).start!
         rescue StripeCheckout::Error => e

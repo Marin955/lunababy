@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_10_200000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_230000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -85,6 +85,40 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_200000) do
     t.index ["slug"], name: "index_bundles_on_slug", unique: true
   end
 
+  create_table "fiscal_receipts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "attempts", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.string "device_code", null: false
+    t.datetime "emailed_at"
+    t.string "environment", null: false
+    t.datetime "fiscalized_at"
+    t.datetime "issued_at", null: false
+    t.string "jir"
+    t.string "kind", default: "sale", null: false
+    t.datetime "last_attempt_at"
+    t.text "last_error"
+    t.boolean "late_delivery", default: false, null: false
+    t.string "operator_oib", null: false
+    t.uuid "order_id", null: false
+    t.uuid "original_receipt_id"
+    t.datetime "overdue_alerted_at"
+    t.string "payment_code", null: false
+    t.string "premises_code", null: false
+    t.string "seller_oib", null: false
+    t.integer "sequence_number", null: false
+    t.string "status", default: "pending", null: false
+    t.integer "total", null: false
+    t.datetime "updated_at", null: false
+    t.integer "year", null: false
+    t.string "zki", null: false
+    t.index ["order_id"], name: "index_fiscal_receipts_on_order_id"
+    t.index ["order_id"], name: "index_fiscal_receipts_one_sale_per_order", unique: true, where: "((kind)::text = 'sale'::text)"
+    t.index ["original_receipt_id"], name: "index_fiscal_receipts_on_original_receipt_id"
+    t.index ["original_receipt_id"], name: "index_fiscal_receipts_one_storno_per_receipt", unique: true, where: "((kind)::text = 'storno'::text)"
+    t.index ["premises_code", "device_code", "year", "sequence_number"], name: "index_fiscal_receipts_on_number", unique: true
+    t.index ["status"], name: "index_fiscal_receipts_on_status"
+  end
+
   create_table "newsletter_subscribers", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
@@ -139,6 +173,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_200000) do
     t.text "note"
     t.string "order_number", null: false
     t.datetime "paid_at"
+    t.string "payment_method", default: "card", null: false
     t.integer "payment_status", default: 0, null: false
     t.string "pickup_point_address"
     t.string "pickup_point_id"
@@ -251,6 +286,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_200000) do
   create_table "shipping_methods", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.boolean "active", default: true, null: false
     t.string "carrier"
+    t.boolean "cash_on_delivery", default: false, null: false
     t.datetime "created_at", null: false
     t.text "description_en"
     t.text "description_hr"
@@ -415,6 +451,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_200000) do
   add_foreign_key "bundle_items", "bundles"
   add_foreign_key "bundle_items", "products"
   add_foreign_key "bundle_price_changes", "bundles"
+  add_foreign_key "fiscal_receipts", "fiscal_receipts", column: "original_receipt_id"
+  add_foreign_key "fiscal_receipts", "orders"
   add_foreign_key "oauth_identities", "users"
   add_foreign_key "order_items", "bundles"
   add_foreign_key "order_items", "orders"

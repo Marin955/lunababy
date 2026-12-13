@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { formatPrice } from '@/lib/utils';
 import { useParams } from 'next/navigation';
 import { useAuthStore } from '@/stores/auth-store';
 import { fetchAdminOrder, updateOrderStatus, createShipment } from '@/services/api/admin';
@@ -10,6 +11,8 @@ import AdminNav from '@/components/admin/AdminNav';
 import OrderDetail from '@/components/orders/OrderDetail';
 import StatusTransitionButton from '@/components/admin/StatusTransitionButton';
 import CreateShipmentForm from '@/components/admin/CreateShipmentForm';
+import FiscalReceipts from '@/components/admin/FiscalReceipts';
+import type { AdminFiscalReceipt } from '@/services/api/admin';
 import type { Order } from '@/types';
 import { providerLabel } from '@/components/checkout/pickup/providers';
 
@@ -22,13 +25,15 @@ function OrderDetailContent() {
   const [order, setOrder] = useState<AdminOrder | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const [reloadKey, setReloadKey] = useState(0);
+
   useEffect(() => {
     if (!token || !orderNumber) return;
     fetchAdminOrder(orderNumber, token)
-      .then((raw) => setOrder(normalizeAdminOrder(raw)))
+      .then((raw) => setOrder((prev) => normalizeAdminOrder(raw, prev)))
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, [token, orderNumber]);
+  }, [token, orderNumber, reloadKey]);
 
   async function handleStatusChange(newStatus: string) {
     if (!token || !orderNumber) return;
@@ -66,6 +71,15 @@ function OrderDetailContent() {
           </div>
         </div>
         <div className="space-y-6">
+          <AdminCashOnDelivery order={order} />
+          {token && (
+            <FiscalReceipts
+              orderNumber={order.order_number}
+              receipts={order.fiscal_receipts ?? []}
+              token={token}
+              onChanged={() => setReloadKey((k) => k + 1)}
+            />
+          )}
           <AdminPickupPoint order={order} />
           {!order.shipment && (order.status === 'processing' || order.status === 'confirmed') && (
             <div className="bg-white rounded-[--radius-lg] shadow-sm p-6">
@@ -95,6 +109,7 @@ type AdminOrder = Order & {
   pickup_point_id?: string | null;
   pickup_point_name?: string | null;
   pickup_point_address?: string | null;
+  fiscal_receipts?: AdminFiscalReceipt[];
 };
 
 function normalizeAdminOrder(raw: Order, prev?: AdminOrder | null): AdminOrder {
@@ -119,6 +134,22 @@ function normalizeAdminOrder(raw: Order, prev?: AdminOrder | null): AdminOrder {
       ({} as Order['shipping_address']),
     shipment: order.shipment !== undefined ? order.shipment : prev?.shipment ?? null,
   };
+}
+
+function AdminCashOnDelivery({ order }: { order: AdminOrder }) {
+  const t = useTranslations('admin.orders');
+  const locale = useLocale();
+  if (order.payment_method !== 'cash_on_delivery') return null;
+
+  const paid = order.payment_status === 'paid';
+  return (
+    <section className="bg-amber-50 border border-amber-200 rounded-[--radius-lg] p-6">
+      <h2 className="font-heading text-lg font-semibold text-text-dark mb-1">{t('cod.title')}</h2>
+      <p className="text-base text-text-dark">
+        {paid ? t('cod.collected') : t('cod.collect', { total: formatPrice(order.total, locale) })}
+      </p>
+    </section>
+  );
 }
 
 function AdminPickupPoint({ order }: { order: AdminOrder }) {

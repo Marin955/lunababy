@@ -83,12 +83,3 @@ export async function fetchOrders(
   );
 }
 
-export async function lookupOrder(
-  orderNumber: string,
-  email: string
-): Promise<Order> {
-  const res = await api.get<{ data: Order }>(
-    `/orders/${orderNumber}/lookup?email=${encodeURIComponent(email)}`
-  );
-  return res.data;
-}

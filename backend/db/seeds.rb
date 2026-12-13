@@ -68,38 +68,35 @@ if admin.password_digest.blank?
 end
 
 puts "Seeding shipping methods..."
+# Same three methods as migration 20261213220000 (DPD, BOX NOW, DPD pouzeće).
 [
   {
-    slug: "standard",
-    name_hr: "Standardna dostava", name_en: "Standard Delivery",
-    carrier: "Hrvatska pošta",
-    description_hr: "Dostava Hrvatskom poštom na kućnu adresu u roku od 3-5 radnih dana.",
-    description_en: "Delivery by Hrvatska pošta to your home address within 3-5 business days.",
-    price: 350, estimated_days: "3-5", free_threshold: 5000, position: 0
+    slug: "dpd-standard", position: 0, carrier: "DPD", price: 350, free_threshold: 5000, estimated_days: "1-2",
+    requires_pickup_point: false, cash_on_delivery: false,
+    name_hr: "Standardna dostava DPD", name_en: "DPD Standard Delivery",
+    description_hr: "DPD kurir dostavlja paket na vašu adresu.",
+    description_en: "A DPD courier delivers the parcel to your address."
   },
   {
-    slug: "express",
-    name_hr: "Ekspresna dostava", name_en: "Express Delivery",
-    carrier: "GLS / DPD",
-    description_hr: "Brza dostava kurirskom službom GLS ili DPD na kućnu adresu u roku od 1-2 radna dana.",
-    description_en: "Fast delivery by GLS or DPD courier service to your home address within 1-2 business days.",
-    price: 599, estimated_days: "1-2", free_threshold: nil, position: 1
+    slug: "boxnow", position: 1, carrier: "BOX NOW", price: 250, free_threshold: 5000, estimated_days: "1-2",
+    requires_pickup_point: true, cash_on_delivery: false,
+    name_hr: "BOX NOW paketomat", name_en: "BOX NOW Parcel Locker",
+    description_hr: "Paket preuzimate u BOX NOW paketomatu koji odaberete, kad vam odgovara.",
+    description_en: "Collect the parcel from the BOX NOW locker you choose, whenever suits you."
   },
   {
-    slug: "pickup",
-    name_hr: "Preuzimanje na paketomatu", name_en: "Parcel Locker Pickup",
-    carrier: "BoxNow / GLS Paketomat",
-    description_hr: "Preuzimanje paketa na najbližem BoxNow ili GLS paketomatu u roku od 1-2 radna dana.",
-    description_en: "Pick up your package at the nearest BoxNow or GLS parcel locker within 1-2 business days.",
-    price: 250, estimated_days: "1-2", free_threshold: 5000, position: 2
+    slug: "dpd-cod", position: 2, carrier: "DPD", price: 350, free_threshold: 5000, estimated_days: "1-2",
+    requires_pickup_point: false, cash_on_delivery: true,
+    name_hr: "Plaćanje pouzećem DPD", name_en: "DPD Cash on Delivery",
+    description_hr: "DPD kurir dostavlja paket na vašu adresu, a narudžbu plaćate kuriru pri preuzimanju.",
+    description_en: "A DPD courier delivers the parcel to your address, and you pay the courier when it arrives."
   }
 ].each do |attrs|
   sm = ShippingMethod.find_or_initialize_by(slug: attrs[:slug])
-  sm.assign_attributes(attrs)
+  sm.assign_attributes(attrs.merge(active: true))
   sm.save!
 end
-# Parcel lockers: the customer picks a locker at checkout (set apart from the hash above to keep copy edits conflict-free).
-ShippingMethod.where(slug: "pickup").update_all(requires_pickup_point: true)
+ShippingMethod.where.not(slug: %w[dpd-standard boxnow dpd-cod]).update_all(active: false)
 
 puts "Seeding promo codes..."
 [

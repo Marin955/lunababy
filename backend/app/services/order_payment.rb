@@ -22,7 +22,39 @@ module OrderPayment
       paid_now = true
     end
 
-    OrderNotifications.order_placed(order) if paid_now
+    if paid_now
+      OrderNotifications.order_placed(order)
+      OrderNotifications.issue_receipt(order)
+    end
+    order
+  end
+
+  # Cash on delivery: confirm the order now, it is paid when the courier delivers it.
+  def self.confirm_cash_on_delivery!(order)
+    confirmed_now = false
+
+    order.with_lock do
+      next unless order.pending? && order.pay_by_cash_on_delivery?
+
+      order.update!(status: :confirmed)
+      order.order_status_transitions.create!(from_status: :pending, to_status: :confirmed, note: "Cash on delivery")
+      confirmed_now = true
+    end
+
+    OrderNotifications.order_placed(order) if confirmed_now
+    order
+  end
+
+  # The courier collected the cash: record the payment (admin marks the order delivered).
+  def self.cash_collected!(order)
+    collected_now = false
+    order.with_lock do
+      next unless order.pay_by_cash_on_delivery? && order.payment_unpaid?
+
+      order.update!(payment_status: :paid, paid_at: Time.current)
+      collected_now = true
+    end
+    OrderNotifications.issue_receipt(order) if collected_now
     order
   end
 

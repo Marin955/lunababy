@@ -128,6 +128,7 @@ export default function CheckoutForm({
 
   const selectedMethod = shippingMethods.find((m) => m.id === selectedShippingMethodId) ?? null;
   const needsPickupPoint = Boolean(selectedMethod?.requires_pickup_point);
+  const cashOnDelivery = Boolean(selectedMethod?.cash_on_delivery);
 
   useEffect(() => {
     const draft = loadDraft();
@@ -414,14 +415,14 @@ export default function CheckoutForm({
             disabled={submitting}
             className="mt-5 min-h-12 w-full disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
           >
-            {submitting ? t('redirecting') : t('submit')}
+            {submitting ? (cashOnDelivery ? t('placingOrder') : t('redirecting')) : cashOnDelivery ? t('submitCod') : t('submit')}
           </Button>
           <p className="mt-3 flex items-start justify-center gap-1.5 text-center text-[13px] leading-snug text-text-mid">
             <svg aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
               <rect x="4" y="11" width="16" height="10" rx="2" />
               <path d="M8 11V7a4 4 0 0 1 8 0v4" />
             </svg>
-            {t('securePayment')}
+            {cashOnDelivery ? t('codPayment') : t('securePayment')}
           </p>
         </div>
       </div>
