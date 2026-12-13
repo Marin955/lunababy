@@ -15,7 +15,9 @@ concurrency:
 jobs:
   backend:
     name: Backend tests
-    runs-on: ubuntu-latest
+    # Pinned: setup-ruby has no prebuilt Ruby 3.2.6 (backend/.ruby-version, what
+    # Render runs) for ubuntu-latest since that moved to 26.04.
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: backend
