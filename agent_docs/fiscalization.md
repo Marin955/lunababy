@@ -32,9 +32,15 @@ override them. See `Fiscal::Config` for the rest.
 
 CIS's TLS certificates are issued by **Fina RDC 2020** (production) and **Fina Demo CA 2020** (test), which no system
 trusts by default. `backend/config/fiscal/fina-ca.pem` (committed, public certificates) holds Fina Root CA, Fina RDC 2020,
-Fina Demo Root CA and Fina Demo CA 2020, downloaded from the AIA URLs in the CIS server certificates (rdc.fina.hr,
-demo-pki.fina.hr) on 2026-12-14; the earliest expiry is July 2030. Point `FISCAL_CA_FILE` elsewhere to override.
-If CIS ever switches issuer, re-run `openssl s_client -connect cis.porezna-uprava.hr:8449 -showcerts` and add the new CA.
+Fina RDC 2025, Fina Demo Root CA and Fina Demo CA 2020, downloaded from the AIA URLs in the CIS server certificates and
+in our own FINA certificate (rdc.fina.hr, demo-pki.fina.hr) on 2026-12-14; the earliest expiry is July 2030. The app
+trusts the CAs, not one server certificate, so CIS renewing its certificate (next: 17 Dec 2026, about 05:00) needs no
+change as long as the new one comes from one of these CAs. Point `FISCAL_CA_FILE` elsewhere to override. If CIS ever
+switches issuer, re-run `openssl s_client -connect cis.porezna-uprava.hr:8449 -showcerts` and add the new CA.
+
+FINA's fiscal certificates move to 3072-bit RSA keys (and later ECC) from 1 Jan 2027; existing 2048-bit certificates
+stay valid until they expire (ours: March 2031). When renewing, check that `Fiscal::Certificate#oib` still reads the
+OIB, since the new certificates change the `organizationIdentifier` format.
 
 FINA `.p12` files use legacy encryption (RC2/3DES, SHA-1 MAC). The app loads OpenSSL's legacy provider to read them
 (`openssl` gem ≥ 3.2), but production uses a copy re-exported with AES-256 and a SHA-256 MAC (same key and password), so
