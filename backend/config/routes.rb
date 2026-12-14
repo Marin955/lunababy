@@ -49,6 +49,8 @@ Rails.application.routes.draw do
       member do
         patch :status
         post :shipment
+        post :storno_receipt
+        get "receipts/:receipt_id", action: :receipt_pdf, as: :receipt_pdf
       end
     end
     resources :bundles, only: [ :index, :update ]

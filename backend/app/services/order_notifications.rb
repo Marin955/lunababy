@@ -11,6 +11,11 @@ module OrderNotifications
     enqueue { SendOrderStatusUpdateJob.perform_later(order.id) }
   end
 
+  # The fiscal receipt for a paid order (issued, sent to CIS and emailed in a job).
+  def self.issue_receipt(order)
+    enqueue { IssueFiscalReceiptJob.perform_later(order.id) }
+  end
+
   def self.enqueue
     yield
   rescue StandardError => e

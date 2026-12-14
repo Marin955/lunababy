@@ -14,7 +14,6 @@ import { shopPath } from '@/lib/shop-paths';
 const getNavLinks = (locale: string) => [
   { key: 'home', href: '/' },
   { key: 'shop', href: shopPath(locale) },
-  { key: 'trackOrder', href: '/order-lookup' },
   { key: 'about', href: '/about' },
   { key: 'contact', href: '/contact' },
 ] as const;

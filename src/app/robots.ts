@@ -8,7 +8,6 @@ const PRIVATE_PATHS = [
   'cart',
   'checkout',
   'order-confirmation',
-  'order-lookup',
   'profile',
   'review',
   'signin',

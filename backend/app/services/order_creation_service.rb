@@ -167,6 +167,7 @@ class OrderCreationService
       note: params[:note],
       terms_accepted_at: Time.current,
       status: :pending,
+      payment_method: shipping_method.cash_on_delivery? ? :cash_on_delivery : :card,
       **pickup_point_attributes(shipping_method)
     )
   end

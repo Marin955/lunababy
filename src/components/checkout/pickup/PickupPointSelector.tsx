@@ -84,6 +84,7 @@ export default function PickupPointSelector({
 
   return (
     <div>
+      {PICKUP_PROVIDERS.length > 1 && (
       <fieldset>
         <legend className="mb-2 text-sm font-medium text-text-dark">{t('provider')}</legend>
         <div className="flex flex-wrap gap-3">
@@ -107,8 +108,9 @@ export default function PickupPointSelector({
           ))}
         </div>
       </fieldset>
+      )}
 
-      <div className="mt-4">
+      <div className={PICKUP_PROVIDERS.length > 1 ? 'mt-4' : undefined}>
         {current.hasWidget && current.id === 'boxnow' ? (
           <BoxNowWidget onSelect={onChange} zip={zip} buttonId={focusId} />
         ) : (

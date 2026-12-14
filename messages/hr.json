@@ -9,7 +9,6 @@
       "shippingInfo": "Dostava",
       "returns": "Povrati",
       "privacy": "Privatnost",
-      "trackOrder": "Praćenje narudžbe",
       "terms": "Uvjeti poslovanja",
       "menu": "Izbornik"
     },
@@ -210,9 +209,6 @@
     },
     "shipping": {
       "title": "Način dostave",
-      "standard": "Standardna dostava",
-      "express": "Ekspresna dostava",
-      "pickup": "Preuzimanje na paketomatu",
       "free": "Besplatno",
       "deliveryTime": "{range} {upper, plural, one {radni dan} few {radna dana} other {radnih dana}}",
       "unavailable": "Načini dostave trenutno se ne mogu učitati. Osvježite stranicu ili nam se javite."
@@ -263,7 +259,10 @@
     "summary": {
       "show": "Prikaži pregled narudžbe",
       "hide": "Sakrij pregled narudžbe"
-    }
+    },
+    "submitCod": "Naruči",
+    "placingOrder": "Šaljemo narudžbu…",
+    "codPayment": "Plaćate DPD kuriru pri preuzimanju paketa."
   },
   "confirmation": {
     "title": "Hvala na narudžbi!",
@@ -281,7 +280,8 @@
     "deliveryMethod": "Način dostave",
     "pickupPoint": "Paketomat",
     "deliveryAddress": "Adresa dostave",
-    "pickupCode": "Šifra: {code}"
+    "pickupCode": "Šifra: {code}",
+    "codMessage": "Vaša narudžba je zaprimljena i poslali smo vam potvrdu na email. Pripremite {total} za DPD kurira, plaćate pri preuzimanju paketa."
   },
   "newsletter": {
     "title": "Pridružite se LunaBaby obitelji",
@@ -312,19 +312,19 @@
     "items": [
       {
         "question": "Kako mogu naručiti proizvode?",
-        "answer": "Naručivanje je jednostavno: odaberite paket, dodajte ga u košaricu i slijedite korake na blagajni. Upišite podatke za dostavu, odaberite način dostave i platite. Nakon narudžbe stiže vam email s potvrdom i pojedinostima, a broj za praćenje pošiljke šaljemo čim paket krene prema vama."
+        "answer": "Naručivanje je jednostavno: odaberite paket, dodajte ga u košaricu i slijedite korake na blagajni. Upišite podatke za dostavu, odaberite način dostave i platite. Nakon narudžbe stiže vam email s potvrdom i pojedinostima, a javit ćemo vam i kad paket krene prema vama."
       },
       {
         "question": "Koji načini plaćanja su dostupni?",
-        "answer": "Plaćanje obrađuje Stripe. Prihvaćamo kartice Visa, Mastercard, Maestro i American Express te Apple Pay, Google Pay, Revolut Pay i PayPal. Podaci o vašoj kartici nikada ne prolaze kroz naše servere."
+        "answer": "Online plaćanje obrađuje Stripe. Prihvaćamo kartice Visa, Mastercard, Maestro i American Express te Apple Pay, Google Pay, Revolut Pay i PayPal. Podaci o vašoj kartici nikada ne prolaze kroz naše servere. Ako odaberete dostavu „Plaćanje pouzećem DPD”, narudžbu plaćate DPD kuriru pri preuzimanju."
       },
       {
         "question": "Koliko traje dostava?",
-        "answer": "Standardna dostava unutar Hrvatske obično traje 3–5 radnih dana, a ekspresna dostava i dostava u paketomat 1–2 radna dana. Narudžbe zaprimljene radnim danom do 14:00 šaljemo isti dan. Točni rokovi za svaki način dostave navedeni su na stranici Dostava."
+        "answer": "Dostava DPD-om ili u BOX NOW paketomat unutar Hrvatske obično traje 1–2 radna dana. Narudžbe zaprimljene radnim danom do 14:00 šaljemo isti dan. Točni rokovi za svaki način dostave navedeni su na blagajni i na stranici Dostava."
       },
       {
         "question": "Koliki su troškovi dostave?",
-        "answer": "Cijena dostave ovisi o načinu koji odaberete i uvijek je prikazana na blagajni prije plaćanja. Za narudžbe iznad €50 standardna dostava i preuzimanje na paketomatu su besplatni. Pregled svih cijena nalazi se na stranici Dostava."
+        "answer": "Cijena dostave ovisi o načinu koji odaberete i uvijek je prikazana na blagajni prije plaćanja. Za narudžbe iznad €50 dostava je besplatna. Pregled svih cijena nalazi se na stranici Dostava."
       },
       {
         "question": "Dostavljate li izvan Hrvatske?",
@@ -361,7 +361,7 @@
     },
     "deliveryAreas": {
       "title": "Područja dostave",
-      "description": "Dostavljamo na cijelo područje Republike Hrvatske, uključujući otoke. Dostava na otoke može trajati 1–2 radna dana dulje od navedenih rokova. Za otočne adrese preporučujemo standardnu dostavu jer je ekspresna dostava ograničena na kopno.",
+      "description": "Dostavljamo na cijelo područje Republike Hrvatske, uključujući otoke. Dostava na otoke može trajati 1–2 radna dana dulje od navedenih rokova.",
       "international": "Dostava u druge zemlje trenutno nije dostupna. Pretplatite se na naš newsletter i javit ćemo vam kad se to promijeni."
     },
     "packaging": {
@@ -369,8 +369,8 @@
       "description": "Svaki paket pažljivo pakiramo kako bi stigao neoštećen. Kutije su osmišljene tako da paket bude spreman za darivanje bez dodatnog zamatanja."
     },
     "tracking": {
-      "title": "Praćenje pošiljke",
-      "description": "Kad pošaljemo vašu narudžbu, primit ćete email s brojem za praćenje pošiljke. Status narudžbe možete provjeriti i na stranici Praćenje narudžbe."
+      "title": "Obavijest o slanju",
+      "description": "Kad pošaljemo vašu narudžbu, javit ćemo vam emailom. Ako imate korisnički račun, status narudžbe vidite i u svom profilu."
     }
   },
   "returnsPage": {
@@ -590,10 +590,6 @@
       "title": "Privatnost | LunaBaby",
       "description": "Politika privatnosti LunaBaby trgovine. Saznajte kako štitimo vaše osobne podatke."
     },
-    "orderLookup": {
-      "title": "Praćenje narudžbe | LunaBaby",
-      "description": "Pratite status vaše narudžbe."
-    },
     "signin": {
       "title": "Prijava | LunaBaby",
       "description": "Prijavite se u svoj LunaBaby račun."
@@ -711,20 +707,6 @@
     "statusCancelled": "Otkazana",
     "statusRefunded": "Refundirana"
   },
-  "orderLookup": {
-    "title": "Praćenje narudžbe",
-    "description": "Unesite email i broj narudžbe za praćenje statusa.",
-    "email": "Email adresa",
-    "orderNumber": "Broj narudžbe (npr. LB-20260324-XXXXX)",
-    "emailPlaceholder": "email@primjer.com",
-    "search": "Traži narudžbu",
-    "searching": "Traženje...",
-    "notFound": "Narudžba nije pronađena. Provjerite unesene podatke.",
-    "errors": {
-      "required": "Ovo polje je obavezno",
-      "invalidEmail": "Unesite valjanu email adresu"
-    }
-  },
   "admin": {
     "dashboard": {
       "title": "Kontrolna ploča",
@@ -755,7 +737,23 @@
       "total": "Ukupno",
       "noOrders": "Nema narudžbi.",
       "orderDetail": "Detalji narudžbe",
-      "orderNotFound": "Narudžba nije pronađena."
+      "orderNotFound": "Narudžba nije pronađena.",
+      "cod": {
+        "title": "Plaćanje pouzećem",
+        "collect": "DPD kurir naplaćuje {total} pri dostavi. Kad označite narudžbu kao dostavljenu, bilježi se kao plaćena.",
+        "collected": "Iznos je naplaćen pri dostavi."
+      },
+      "receipts": {
+        "title": "Fiskalni računi",
+        "none": "Račun se izdaje kad je narudžba plaćena.",
+        "sale": "Račun",
+        "storno": "Storno",
+        "testEnv": "test",
+        "pending": "Čeka potvrdu Porezne uprave (pokušaja: {attempts})",
+        "download": "Preuzmi PDF",
+        "stornoButton": "Storniraj račun",
+        "stornoConfirm": "Izdati storno računa? Kupac će ga dobiti emailom. Povrat novca radite zasebno u Stripeu."
+      }
     },
     "bundles": {
       "title": "Paketi",
@@ -945,7 +943,7 @@
     "payment": {
       "title": "Plaćanje",
       "paragraphs": [
-        "Narudžbu plaćate online pri naručivanju. Plaćanje obrađuje Stripe, ovlašteni pružatelj platnih usluga. Možete platiti karticom (Visa, Mastercard, Maestro, American Express), Apple Payem, Google Payem, Revolut Payem ili PayPalom. Koji su načini dostupni, može ovisiti o vašem uređaju i pregledniku.",
+        "Narudžbu plaćate online pri naručivanju ili, ako odaberete dostavu „Plaćanje pouzećem DPD”, DPD kuriru pri preuzimanju paketa. Online plaćanje obrađuje Stripe, ovlašteni pružatelj platnih usluga. Možete platiti karticom (Visa, Mastercard, Maestro, American Express), Apple Payem, Google Payem, Revolut Payem ili PayPalom. Koji su načini dostupni, može ovisiti o vašem uređaju i pregledniku.",
         "Podatke o kartici upisujete izravno na zaštićenoj Stripeovoj stranici. Oni nikada ne prolaze kroz naše servere i ne pohranjujemo ih.",
         "Iznos se tereti u trenutku plaćanja. Ako narudžbu ne možemo isporučiti, vraćamo cijeli iznos istim načinom plaćanja."
       ]

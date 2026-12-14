@@ -6,6 +6,8 @@ class Order < ApplicationRecord
   has_many :order_items, dependent: :destroy
   has_one :shipment, dependent: :destroy
   has_many :order_status_transitions, dependent: :destroy
+  has_many :fiscal_receipts, dependent: :restrict_with_error
+  has_one :sale_receipt, -> { where(kind: "sale") }, class_name: "FiscalReceipt"
 
   enum :status, {
     pending: 0,
@@ -20,6 +22,9 @@ class Order < ApplicationRecord
   enum :language, { hr: 0, en: 1 }
 
   enum :payment_status, { unpaid: 0, paid: 1, expired: 2, refunded: 3 }, prefix: :payment
+
+  # card: paid online through Stripe. cash_on_delivery: paid to the courier (pouzeće).
+  enum :payment_method, { card: "card", cash_on_delivery: "cash_on_delivery" }, prefix: :pay_by
 
   validates :order_number, presence: true, uniqueness: true
   validates :customer_email, presence: true

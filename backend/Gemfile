@@ -48,6 +48,14 @@ gem "avo"
 gem "rack-attack"
 gem "stripe", "~> 20.1"
 
+# Fiscal receipts (fiskalizacija): PDF receipt with the Tax Administration QR code.
+gem "prawn"
+gem "prawn-svg"
+gem "matrix" # prawn needs it; no longer a default gem since Ruby 3.1
+gem "rqrcode"
+gem "nokogiri"
+gem "openssl", ">= 3.2" # OpenSSL::Provider, to read the legacy encryption of FINA .p12 files
+
 group :development do
   gem "letter_opener"
   gem "dotenv" # loads backend/.env (Stripe test keys etc.)

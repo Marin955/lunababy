@@ -39,7 +39,6 @@ export default function Footer() {
     { label: t('nav.shippingInfo'), href: '/shipping-info' },
     { label: t('nav.returns'), href: '/returns' },
     { label: t('nav.faq'), href: '/faq' },
-    { label: t('nav.trackOrder'), href: '/order-lookup' },
     { label: t('nav.contact'), href: '/contact' },
   ];
 

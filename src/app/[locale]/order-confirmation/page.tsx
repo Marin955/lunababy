@@ -54,7 +54,7 @@ function OrderConfirmationContent() {
           : await fetchOrder(orderNumber, { locale, email: email || undefined });
         if (cancelled) return;
         setOrder(result);
-        if (result.payment_status === 'paid') {
+        if (result.payment_status === 'paid' || result.payment_method === 'cash_on_delivery') {
           clearCart();
           try { sessionStorage.removeItem('lb_checkout_draft'); } catch {}
         }
@@ -87,7 +87,7 @@ function OrderConfirmationContent() {
     );
   }
 
-  if (order && order.payment_status !== 'paid') {
+  if (order && order.payment_status !== 'paid' && order.payment_method !== 'cash_on_delivery') {
     const pending = order.payment_status === 'unpaid';
     return (
       <div className="max-w-2xl mx-auto px-6 py-16 text-center">
@@ -149,7 +149,9 @@ function OrderConfirmationContent() {
 
       {/* Message */}
       <p className="text-text-mid mb-8 max-w-lg mx-auto leading-relaxed">
-        {t('message')}
+        {order?.payment_method === 'cash_on_delivery'
+          ? t('codMessage', { total: formatPrice(order.total, locale) })
+          : t('message')}
       </p>
 
       {/* Order number */}
