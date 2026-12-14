@@ -7,7 +7,7 @@
   <% if @order.pickup_point? %>
     <strong><%= en ? "Pickup point:" : "Paketomat:" %></strong>
     <%= @order.pickup_point_provider_name %> –
-    <%= @order.pickup_point_name %> (<%= @order.pickup_point_id %>)
+    <%= @order.pickup_point_name %>
     <% if @order.pickup_point_address.present? %><br><%= @order.pickup_point_address %><% end %>
   <% else %>
     <strong><%= en ? "Address:" : "Adresa:" %></strong>

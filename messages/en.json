@@ -280,7 +280,6 @@
     "deliveryMethod": "Delivery method",
     "pickupPoint": "Parcel locker",
     "deliveryAddress": "Delivery address",
-    "pickupCode": "Code: {code}",
     "codMessage": "Your order has been received and we've emailed you a confirmation. Please have {total} ready for the DPD courier: you pay when the parcel arrives."
   },
   "newsletter": {

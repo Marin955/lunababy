@@ -9,7 +9,9 @@ RSpec.describe OrderMailer, "delivery details" do
                    pickup_point_address: "Ilica 242, 10000 Zagreb")
 
     body = described_class.confirmation(order).body.encoded
-    expect(body).to include("Paketomat:", "BOX NOW", "BOX NOW Konzum Ilica", "BN-1234", "Ilica 242, 10000 Zagreb")
+    expect(body).to include("Paketomat:", "BOX NOW", "BOX NOW Konzum Ilica", "Ilica 242, 10000 Zagreb")
+    # The locker id is for us and the courier; customers get BOX NOW's own pickup code.
+    expect(body).not_to include("BN-1234")
   end
 
   it "shows the pickup point in English" do
@@ -17,7 +19,8 @@ RSpec.describe OrderMailer, "delivery details" do
                    pickup_point_id: "GLS-77", pickup_point_name: "GLS Locker Savska")
 
     body = described_class.confirmation(order).body.encoded
-    expect(body).to include("Pickup point:", "GLS", "GLS Locker Savska", "GLS-77")
+    expect(body).to include("Pickup point:", "GLS", "GLS Locker Savska")
+    expect(body).not_to include("GLS-77")
   end
 
   it "shows the home address for home delivery" do
