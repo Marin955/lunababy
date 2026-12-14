@@ -32,11 +32,31 @@ Pakirko stocks the finished boxes and assigns each one a SKU. Enter it in **Admi
 Pakirko SKU**. An order containing a box without a SKU is not sent; its Pakirko panel says which box, and the
 10-minute sync sends it once the SKU is filled in. Lines carry the box price and the box name (line remark).
 
-## What the warehouse sees (and why)
+## Structured meta_data (auto-activates when Pakirko enables keys)
+
+Since API change 2026.11 (2026-12-13) Pakirko supports `meta_data` on orders: named values under keys it
+enables **per client**. `GET /meta-data/order` lists the keys we may use (`Pakirko::MetaData`); today it is
+empty, so we send no structured data and 422s like "Your client may not access the meta key …" are avoided.
+We always build these keys (`Pakirko::OrderPayload#meta_data`) and send the subset Pakirko has enabled:
+
+| key | value |
+| --- | --- |
+| `shipping_method` | `dpd_standard`, `boxnow`, `dpd_cod` (the method slug) |
+| `shipping_carrier` | `DPD` or `BOX NOW` |
+| `cod_amount` | amount to collect, e.g. `33.40` (only cash on delivery) |
+| `parcel_locker_id` | BOX NOW locker id |
+| `parcel_locker_name` | BOX NOW locker name |
+| `order_number` | our order number |
+
+**To switch structured data on:** ask Pakirko to enable exactly these key names on our client. No code change
+is needed; the next 10-minute sync (or a resend) starts including the enabled keys. Check what is enabled with
+`bin/rails pakirko:status`. The free text below is kept regardless, as the warehouse-readable fallback.
+
+## What the warehouse sees in the free-text fields (and why)
 
 Pakirko accepts only its documented fields and **silently drops everything else** (`carrier`, `cod_amount`,
-`parcel_locker_id`...). `meta_data` keys must be enabled per client by Pakirko, and none are. So the delivery
-details go into the free-text fields that Pakirko stores and shows (`Pakirko::OrderPayload`):
+`parcel_locker_id`...). Until the meta keys above are enabled, the delivery details go into the free-text
+fields that Pakirko stores and shows (`Pakirko::OrderPayload`):
 
 | Pakirko field (limit) | Content |
 | --- | --- |
@@ -62,13 +82,26 @@ written out in the remarks.
 
 Nothing is sent without `PAKIRKO_ENABLED=true` and all three required values.
 
-## Limits and what to ask Pakirko for later
+## Cancelling after "New"
 
-- **meta_data keys** (e.g. `delivery_method`, `parcel_locker_id`, `cod_amount`): would replace the free text.
-- **Tracking numbers / carrier:** not in the API, so the "shipped" email has no tracking link.
-- **`orders:transition` scope:** to cancel orders after picking has started.
+`cancel!` deletes the order while `is_editable` (initial state). Afterwards the API cannot delete it; Pakirko
+documents cancelling via a **transition** to the Cancelled state. If the order's `available_transitions`
+offers a performable one, `cancel!` uses it automatically; our client is not granted any transitions yet, so
+today it falls through to a warning in admin (call Pakirko to cancel). Ask Pakirko to grant the Cancelled
+transition and it starts working with no code change.
+
+## Limits and what to ask Pakirko for
+
+- **Enable the meta keys** listed above (exact names), so structured data replaces the free text.
+- **Grant the transition to the Cancelled state**, so we can cancel after picking starts.
+- **Tracking numbers / carrier:** still not in the API, so the "shipped" email has no tracking link.
 - No webhooks: status comes from the 10-minute poll (Pakirko allows 120 requests/min; each run reads at most
   40 open orders).
 
-Tested end to end against the acceptance API on 2026-12-14 (BOX NOW card order, DPD cash on delivery,
-resend, cancel); test data deleted afterwards.
+## Checking the connection
+
+`bin/rails pakirko:status` prints whether it is configured, the token scopes, and the meta keys Pakirko has
+enabled for each type. Sends no orders.
+
+Tested end to end against the acceptance API on 2026-12-14 (BOX NOW card order, DPD cash on delivery, resend,
+cancel, and the meta-data lookup); test data deleted afterwards.

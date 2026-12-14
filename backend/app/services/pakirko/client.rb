@@ -49,6 +49,22 @@ module Pakirko
       true
     end
 
+    # Moves the order to another workflow state (e.g. cancel it after picking
+    # started). Needs a transition the client is allowed to perform.
+    def transition(order_id, transition_id, data: {})
+      request(:post, "/orders/#{order_id}/transitions/#{transition_id}", { data: data }).fetch("data", {})
+    end
+
+    # The meta_data keys this client may read and write for a record type
+    # ("order", "product"), as a Set of strings. Empty until Pakirko enables keys.
+    def meta_keys(type)
+      request(:get, "/meta-data/#{type}").dig("data", "keys").to_a.map(&:to_s).to_set
+    rescue Error => e
+      raise unless e.not_found? # an older deployment without the endpoint: no keys
+
+      Set.new
+    end
+
     private
 
     def request(method, path, body = nil, query: nil, retried: false)

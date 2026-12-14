@@ -41,7 +41,12 @@ module Pakirko
         return false
       end
 
-      remember!(order, client.create_order(payload.to_h))
+      body = payload.to_h
+      allowed = MetaData.allowed("order", client: client)
+      meta = payload.meta_data.slice(*allowed.to_a)
+      body[:meta_data] = meta if meta.any?
+
+      remember!(order, client.create_order(body))
     rescue Client::Error => e
       existing = e.validation? && e.errors.key?("ext_reference") && client.find_order(order.order_number)
       return remember!(order, existing) if existing
@@ -68,17 +73,45 @@ module Pakirko
     def cancel!(order, client: Client.new)
       return if order.warehouse_order_id.blank?
 
-      state = client.order(order.warehouse_order_id).dig("state", "name")
-      if state == "New"
+      data = client.order(order.warehouse_order_id)
+      if data["is_editable"]
+        # Still in the initial state: delete it outright.
         client.delete_order(order.warehouse_order_id)
-        order.update!(warehouse_state: "Obrisana (otkazano)", warehouse_error: nil, warehouse_synced_at: Time.current)
+        return order.update!(warehouse_state: "Obrisana (otkazano)", warehouse_error: nil, warehouse_synced_at: Time.current)
+      end
+
+      transition = cancel_transition(data["available_transitions"])
+      if transition
+        client.transition(order.warehouse_order_id, transition["id"], data: transition_data(transition, order))
+        order.update!(warehouse_state: "Otkazana u Pakirku", warehouse_error: nil, warehouse_synced_at: Time.current)
       else
+        # Pakirko is already fulfilling it and has not granted us a cancel transition.
+        state = data.dig("state", "name")
         order.update!(warehouse_state: state, warehouse_synced_at: Time.current,
-                      warehouse_error: "Narudžba je u Pakirku već \"#{state}\" pa se ne može otkazati preko API-ja. " \
+                      warehouse_error: "Narudžba je u Pakirku već \"#{state}\" i ne možemo je otkazati preko API-ja. " \
                                        "Javite Pakirku da je otkažu.")
       end
     rescue Client::Error => e
       e.not_found? ? order.update!(warehouse_state: "Obrisana u Pakirku") : order.update!(warehouse_error: describe(e))
+    end
+
+    # A performable transition into the Cancelled state whose required fields we
+    # can fill (text only). Empty for us until Pakirko grants a cancel transition.
+    def cancel_transition(available)
+      Array(available).find do |transition|
+        transition["performable"] &&
+          transition.dig("to_state", "name").to_s.casecmp?("Cancelled") &&
+          Array(transition["fields"]).none? { |f| f["required"] && f["supported"] && !%w[text textarea].include?(f["type"]) }
+      end
+    end
+
+    def transition_data(transition, order)
+      reason = order.cancellation_reason.presence || "Otkazano u web trgovini"
+      Array(transition["fields"]).each_with_object({}) do |field, data|
+        next unless field["supported"] && field["required"] && %w[text textarea].include?(field["type"])
+
+        data[field["name"]] = reason
+      end
     end
 
     def remember!(order, data)

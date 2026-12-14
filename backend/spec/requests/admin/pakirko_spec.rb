@@ -10,10 +10,12 @@ RSpec.describe "Admin Pakirko controls", type: :request do
     previous = env.keys.index_with { |key| ENV[key] }
     env.each { |key, value| ENV[key] = value }
     Pakirko::Client.token = nil
+    Pakirko::MetaData.reset!
     yield
   ensure
     previous.each { |key, value| value.nil? ? ENV.delete(key) : ENV[key] = value }
     Pakirko::Client.token = nil
+    Pakirko::MetaData.reset!
   end
 
   it "saves a box's Pakirko SKU, clears it when blank and refuses a duplicate" do
@@ -34,6 +36,7 @@ RSpec.describe "Admin Pakirko controls", type: :request do
     order = create(:order, :with_items, :confirmed, payment_status: :paid)
     order.order_items.first.bundle.update!(warehouse_sku: "LB-BOX-1")
     stub_request(:post, "#{base}/oauth/token").to_return(status: 200, body: { access_token: "tok", expires_in: 3600 }.to_json)
+    stub_request(:get, "#{base}/meta-data/order").to_return(status: 200, body: { data: { type: "order", keys: [] } }.to_json)
     stub_request(:post, "#{base}/workflows/2/orders").to_return(status: 201, body: { data: { id: 7001, state: { name: "New" } } }.to_json)
 
     with_pakirko { post "/admin/orders/#{order.order_number}/warehouse_submit", headers: auth_headers(admin) }

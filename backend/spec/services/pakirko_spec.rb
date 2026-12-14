@@ -11,20 +11,27 @@ RSpec.describe "Pakirko warehouse integration" do
     previous = env.keys.index_with { |key| ENV[key] }
     env.each { |key, value| ENV[key] = value }
     Pakirko::Client.token = nil
+    Pakirko::MetaData.reset!
     example.run
   ensure
     previous.each { |key, value| value.nil? ? ENV.delete(key) : ENV[key] = value }
     Pakirko::Client.token = nil
+    Pakirko::MetaData.reset!
   end
 
   before do
     stub_request(:post, "#{base}/oauth/token")
       .to_return(status: 200, headers: { "Content-Type" => "application/json" },
                  body: { access_token: "tok", expires_in: 3600 }.to_json)
+    # No meta keys enabled unless a test says otherwise.
+    stub_request(:get, "#{base}/meta-data/order")
+      .to_return(status: 200, body: { data: { type: "order", patterns: [], keys: [] } }.to_json)
   end
 
-  def pakirko_order(id: 7001, state: "New")
-    { data: { id: id, ext_reference: "x", state: { id: 9, name: state } } }.to_json
+  def pakirko_order(id: 7001, state: "New", editable: nil, transitions: [])
+    editable = state == "New" if editable.nil?
+    { data: { id: id, ext_reference: "x", state: { id: 9, name: state },
+              is_editable: editable, available_transitions: transitions } }.to_json
   end
 
   def order_with_box(sku: "LB-BOX-1", **attrs)
@@ -99,6 +106,28 @@ RSpec.describe "Pakirko warehouse integration" do
       expect(order.reload).to have_attributes(warehouse_order_id: 7001, warehouse_state: "New", warehouse_error: nil)
 
       described_class.submit!(order)
+      expect(create_call).to have_been_made.once
+    end
+
+    it "sends the enabled meta keys as structured meta_data, and only those" do
+      order = order_with_box(shipping_method: create(:shipping_method, slug: "dpd-standard"))
+      stub_request(:get, "#{base}/meta-data/order")
+        .to_return(status: 200, body: { data: { type: "order", keys: %w[shipping_method cod_amount] } }.to_json)
+      create_call = stub_request(:post, "#{base}/workflows/2/orders")
+                    .with(body: hash_including("meta_data" => { "shipping_method" => "dpd_standard" }))
+                    .to_return(status: 201, body: pakirko_order)
+
+      expect(described_class.submit!(order)).to be(true)
+      expect(create_call).to have_been_made.once
+    end
+
+    it "sends no meta_data while Pakirko has no keys enabled for us" do
+      order = order_with_box
+      create_call = stub_request(:post, "#{base}/workflows/2/orders")
+                    .with { |req| !JSON.parse(req.body).key?("meta_data") }
+                    .to_return(status: 201, body: pakirko_order)
+
+      expect(described_class.submit!(order)).to be(true)
       expect(create_call).to have_been_made.once
     end
 
@@ -181,6 +210,18 @@ RSpec.describe "Pakirko warehouse integration" do
       described_class.cancel!(order)
       expect(order.reload.warehouse_error).to include("Javite Pakirku")
       expect(WebMock).not_to have_requested(:delete, "#{base}/orders/7001")
+    end
+
+    it "cancels via a transition when Pakirko offers one, past the initial state" do
+      order = order_with_box(warehouse_order_id: 7001, cancellation_reason: "Kupac se predomislio")
+      transitions = [ { "id" => 42, "name" => "Cancel", "performable" => true,
+                        "to_state" => { "name" => "Cancelled" }, "fields" => [] } ]
+      stub_request(:get, "#{base}/orders/7001").to_return(status: 200, body: pakirko_order(state: "Packing", transitions: transitions))
+      transition_call = stub_request(:post, "#{base}/orders/7001/transitions/42").to_return(status: 200, body: pakirko_order(state: "Cancelled"))
+
+      described_class.cancel!(order)
+      expect(transition_call).to have_been_made.once
+      expect(order.reload.warehouse_state).to eq("Otkazana u Pakirku")
     end
   end
 
