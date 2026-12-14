@@ -55,9 +55,6 @@ export default function PickupPointSelector({
           </p>
           <p className="mt-1 break-words text-base text-text-dark">{value.name}</p>
           {value.address && <p className="text-sm text-text-mid">{value.address}</p>}
-          {value.id !== value.name && (
-            <p className="text-sm text-text-mid">{t('code', { code: value.id })}</p>
-          )}
         </div>
         <button
           id={focusId}

@@ -206,7 +206,6 @@ function OrderDelivery({ order }: { order: Order }) {
           <span className="text-text-dark text-right">
             {providerLabel(point.provider)}: {point.name}
             {point.address && <span className="block">{point.address}</span>}
-            {point.id !== point.name && <span className="block text-text-mid">{t('pickupCode', { code: point.id })}</span>}
           </span>
         ) : (
           <span className="text-text-dark text-right">
