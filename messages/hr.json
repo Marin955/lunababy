@@ -280,7 +280,6 @@
     "deliveryMethod": "Način dostave",
     "pickupPoint": "Paketomat",
     "deliveryAddress": "Adresa dostave",
-    "pickupCode": "Šifra: {code}",
     "codMessage": "Vaša narudžba je zaprimljena i poslali smo vam potvrdu na email. Pripremite {total} za DPD kurira, plaćate pri preuzimanju paketa."
   },
   "newsletter": {
