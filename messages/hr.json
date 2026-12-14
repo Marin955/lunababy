@@ -737,6 +737,8 @@
       "noOrders": "Nema narudžbi.",
       "orderDetail": "Detalji narudžbe",
       "orderNotFound": "Narudžba nije pronađena.",
+      "customerNote": "Napomena kupca",
+      "warehouse": {"title": "Pakirko (skladište)", "state": "Stanje u Pakirku", "id": "Pakirko narudžba", "sentAt": "Poslano", "syncedAt": "Zadnja provjera", "notSent": "Narudžba još nije poslana u Pakirko.", "send": "Pošalji u Pakirko", "refresh": "Osvježi stanje", "failed": "Nije uspjelo."},
       "cod": {
         "title": "Plaćanje pouzećem",
         "collect": "DPD kurir naplaćuje {total} pri dostavi. Kad označite narudžbu kao dostavljenu, bilježi se kao plaćena.",
@@ -755,6 +757,11 @@
       }
     },
     "bundles": {
+      "warehouseSku": "Pakirko SKU",
+      "warehouseSkuPlaceholder": "SKU iz Pakirka",
+      "warehouseSkuMissing": "Nema SKU-a",
+      "warehouseSkuTaken": "Taj SKU već ima drugi paket.",
+      "saveFailed": "Spremanje nije uspjelo.",
       "title": "Paketi",
       "stockQuantity": "Zaliha",
       "active": "Aktivno",

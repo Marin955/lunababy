@@ -51,6 +51,7 @@ module Admin
 
       # Cash on delivery: the courier collected the money, so the order is paid (and gets its receipt).
       OrderPayment.cash_collected!(order) if new_status == "delivered"
+      OrderNotifications.cancel_at_warehouse(order) if new_status == "cancelled" && order.warehouse_order_id.present?
 
       audit_log!(action: "order.status_changed", target: order,
                  changes: { from: old_status, to: new_status })
@@ -121,7 +122,41 @@ module Admin
       render_not_found("Receipt not found")
     end
 
+    # Sends the order to Pakirko now (after fixing a missing SKU, say) and
+    # returns it with the outcome; the 10-minute sync would also pick it up.
+    def warehouse_submit
+      order = Order.find_by!(order_number: params[:order_number])
+      return warehouse_unavailable unless Pakirko::Config.enabled?
+      unless Pakirko::OrderSync.sendable?(order)
+        return render json: { error: "Only confirmed orders that are paid or cash on delivery go to Pakirko" },
+                      status: :unprocessable_entity
+      end
+
+      Pakirko::OrderSync.submit!(order)
+      audit_log!(action: "order.warehouse_submit", target: order,
+                 changes: { warehouse_order_id: order.reload.warehouse_order_id, error: order.warehouse_error })
+      render json: { data: order.as_json(include: [ :order_items, :shipment, :order_status_transitions ]) }
+    rescue ActiveRecord::RecordNotFound
+      render_not_found("Order not found")
+    end
+
+    # Reads the order's state in Pakirko now and moves our status forward.
+    def warehouse_sync
+      order = Order.find_by!(order_number: params[:order_number])
+      return warehouse_unavailable unless Pakirko::Config.enabled?
+      return render json: { error: "The order is not in Pakirko yet" }, status: :unprocessable_entity if order.warehouse_order_id.blank?
+
+      Pakirko::OrderSync.sync!(order)
+      render json: { data: order.reload.as_json(include: [ :order_items, :shipment, :order_status_transitions ]) }
+    rescue ActiveRecord::RecordNotFound
+      render_not_found("Order not found")
+    end
+
     private
+
+    def warehouse_unavailable
+      render json: { error: "Pakirko is not configured (PAKIRKO_* settings)" }, status: :service_unavailable
+    end
 
     def receipts_json(order)
       order.fiscal_receipts.sort_by(&:issued_at).map do |r|

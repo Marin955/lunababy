@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { formatPrice } from '@/lib/utils';
 import { updateAdminBundle } from '@/services/api/admin';
+import { ApiError } from '@/services/api/client';
 import { useAuthStore } from '@/stores/auth-store';
 import type { AdminBundle } from '@/services/api/admin';
 
@@ -16,14 +17,16 @@ interface EditValues {
   price: number;
   discount_percent: number;
   active: boolean;
+  warehouse_sku: string;
 }
 
 export default function AdminBundlesTable({ bundles, onUpdated }: AdminBundlesTableProps) {
   const t = useTranslations('admin.bundles');
   const token = useAuthStore((state) => state.token);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [editValues, setEditValues] = useState<EditValues>({ price: 0, discount_percent: 0, active: true });
+  const [editValues, setEditValues] = useState<EditValues>({ price: 0, discount_percent: 0, active: true, warehouse_sku: '' });
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   function startEdit(bundle: AdminBundle) {
     setEditingId(bundle.id);
@@ -31,7 +34,9 @@ export default function AdminBundlesTable({ bundles, onUpdated }: AdminBundlesTa
       price: bundle.original_price ?? bundle.price,
       discount_percent: bundle.discount_percent,
       active: bundle.active,
+      warehouse_sku: bundle.warehouse_sku ?? '',
     });
+    setError(null);
   }
 
   function computeSalePrice(): number {
@@ -48,6 +53,7 @@ export default function AdminBundlesTable({ bundles, onUpdated }: AdminBundlesTa
       const payload: Record<string, unknown> = {
         active: editValues.active,
         discount_percent: editValues.discount_percent,
+        warehouse_sku: editValues.warehouse_sku.trim(),
       };
       if (editValues.discount_percent > 0) {
         payload.original_price = editValues.price;
@@ -59,6 +65,14 @@ export default function AdminBundlesTable({ bundles, onUpdated }: AdminBundlesTa
       const updated = await updateAdminBundle(id, payload, token);
       onUpdated(updated);
       setEditingId(null);
+      setError(null);
+    } catch (err) {
+      if (err instanceof ApiError && err.errors?.warehouse_sku) {
+        setError(t('warehouseSkuTaken'));
+      } else {
+        const details = err instanceof ApiError && err.errors ? Object.values(err.errors).flat().join(' ') : '';
+        setError(details || (err instanceof Error ? err.message : t('saveFailed')));
+      }
     } finally {
       setSaving(false);
     }
@@ -70,6 +84,7 @@ export default function AdminBundlesTable({ bundles, onUpdated }: AdminBundlesTa
         <thead>
           <tr className="border-b border-gray-200">
             <th className="text-left px-4 py-3 text-text-mid font-medium">{t('name')}</th>
+            <th className="text-left px-4 py-3 text-text-mid font-medium">{t('warehouseSku')}</th>
             <th className="text-right px-4 py-3 text-text-mid font-medium">{t('price')}</th>
             <th className="text-right px-4 py-3 text-text-mid font-medium">{t('discount')}</th>
             <th className="text-right px-4 py-3 text-text-mid font-medium">{t('salePrice')}</th>
@@ -87,6 +102,25 @@ export default function AdminBundlesTable({ bundles, onUpdated }: AdminBundlesTa
                 <td className="px-4 py-3">
                   <div className="font-medium text-text-dark">{bundle.name_hr}</div>
                   <div className="text-xs text-text-light">{bundle.slug}</div>
+                </td>
+
+                {/* Pakirko's SKU for the box: orders with a box without one are not sent to Pakirko. */}
+                <td className="px-4 py-3">
+                  {isEditing ? (
+                    <input
+                      type="text"
+                      maxLength={100}
+                      value={editValues.warehouse_sku}
+                      onChange={(e) => setEditValues((prev) => ({ ...prev, warehouse_sku: e.target.value }))}
+                      placeholder={t('warehouseSkuPlaceholder')}
+                      aria-label={t('warehouseSku')}
+                      className="w-32 px-2 py-1 border border-gray-200 rounded text-sm"
+                    />
+                  ) : bundle.warehouse_sku ? (
+                    <span className="font-mono text-text-dark">{bundle.warehouse_sku}</span>
+                  ) : (
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">{t('warehouseSkuMissing')}</span>
+                  )}
                 </td>
 
                 <td className="px-4 py-3 text-right">
@@ -187,6 +221,7 @@ export default function AdminBundlesTable({ bundles, onUpdated }: AdminBundlesTa
           })}
         </tbody>
       </table>
+      {error && <p role="alert" className="mt-3 text-sm text-red-600">{error}</p>}
     </div>
   );
 }

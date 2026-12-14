@@ -11,6 +11,16 @@ module OrderNotifications
     enqueue { SendOrderStatusUpdateJob.perform_later(order.id) }
   end
 
+  # Hands a confirmed order to the warehouse (Pakirko).
+  def self.send_to_warehouse(order)
+    enqueue { SubmitWarehouseOrderJob.perform_later(order.id) }
+  end
+
+  # The order was cancelled: withdraw it from the warehouse if it is not being packed yet.
+  def self.cancel_at_warehouse(order)
+    enqueue { CancelWarehouseOrderJob.perform_later(order.id) }
+  end
+
   # The fiscal receipt for a paid order (issued, sent to CIS and emailed in a job).
   def self.issue_receipt(order)
     enqueue { IssueFiscalReceiptJob.perform_later(order.id) }

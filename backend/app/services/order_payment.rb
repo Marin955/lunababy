@@ -25,6 +25,7 @@ module OrderPayment
     if paid_now
       OrderNotifications.order_placed(order)
       OrderNotifications.issue_receipt(order)
+      OrderNotifications.send_to_warehouse(order) if order.confirmed?
     end
     order
   end
@@ -41,7 +42,10 @@ module OrderPayment
       confirmed_now = true
     end
 
-    OrderNotifications.order_placed(order) if confirmed_now
+    if confirmed_now
+      OrderNotifications.order_placed(order)
+      OrderNotifications.send_to_warehouse(order)
+    end
     order
   end
 
