@@ -1,27 +1,28 @@
 'use client';
 
-import React, { useEffect, useId } from 'react';
-import { useTranslations } from 'next-intl';
+import React, { useEffect, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { BOXNOW_PARTNER_ID } from './providers';
 import type { PickupPoint } from './providers';
 
-// Official BOX NOW map widget (https://boxnow.hr/diy/widget/developers): the
-// script reads `window._bn_map_widget_config`, opens the map from any element
-// with the configured button class and calls `afterSelect` with the locker.
-const SCRIPT_SRC = 'https://widget-cdn.boxnow.hr/map-widget/client/v5.js';
+// BOX NOW's map widget (https://boxnow.hr/diy/widget/developers). Their client
+// script (widget-cdn.boxnow.hr/map-widget/client/v5.js) only builds this iframe
+// and listens for the locker the customer picks; it binds a new click handler
+// every time it runs, which doubled the map under React. So we render the same
+// iframe ourselves, with the same URL parameters, and handle the same message.
+// A partner id is optional: without one the script sends partnerId=0.
+// autoclose must stay "no": with "yes" the map shows its own "Izbor" buttons and
+// never posts the chosen locker to the page. We close the map ourselves.
+const WIDGET_ORIGIN = 'https://widget-v5.boxnow.hr';
 
 interface BoxNowLocker {
   boxnowLockerId?: string | number;
   boxnowLockerName?: string;
   boxnowLockerAddressLine1?: string;
   boxnowLockerPostalCode?: string;
-  boxnowLockerCity?: string;
-}
-
-declare global {
-  interface Window {
-    _bn_map_widget_config?: Record<string, unknown>;
-  }
+  /** The city (BOX NOW sends it as the second address line). */
+  boxnowLockerAddressLine2?: string;
+  boxnowClose?: string;
 }
 
 interface BoxNowWidgetProps {
@@ -31,61 +32,78 @@ interface BoxNowWidgetProps {
   buttonId?: string;
 }
 
+function widgetUrl(zip: string | undefined, language: string): string {
+  const params = new URLSearchParams({
+    partnerId: BOXNOW_PARTNER_ID || '0',
+    // With a postal code the map starts there; otherwise it asks for the location.
+    gps: zip ? 'no' : 'yes',
+    autoselect: 'yes',
+    autoclose: 'no',
+    language,
+  });
+  if (zip) params.set('zip', zip);
+  return `${WIDGET_ORIGIN}/iframe.html?${params.toString()}`;
+}
+
 export default function BoxNowWidget({ onSelect, zip, buttonId }: BoxNowWidgetProps) {
   const t = useTranslations('checkout.pickup');
-  const reactId = useId().replace(/[^a-zA-Z0-9]/g, '');
-  const containerId = `boxnowmap-${reactId}`;
-  const buttonClass = `boxnow-open-${reactId}`;
+  const locale = useLocale();
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    window._bn_map_widget_config = {
-      partnerId: Number(BOXNOW_PARTNER_ID) || BOXNOW_PARTNER_ID,
-      parentElement: `#${containerId}`,
-      buttonSelector: `.${buttonClass}`,
-      type: 'iframe',
-      autoclose: true,
-      gps: !zip,
-      ...(zip ? { zip } : {}),
-      afterSelect: (selected: BoxNowLocker) => {
-        const id = selected.boxnowLockerId != null ? String(selected.boxnowLockerId) : '';
-        if (!id) return;
-        const address = [
-          selected.boxnowLockerAddressLine1,
-          [selected.boxnowLockerPostalCode, selected.boxnowLockerCity].filter(Boolean).join(' '),
-        ]
-          .filter(Boolean)
-          .join(', ');
-        onSelect({
-          provider: 'boxnow',
-          id,
-          name: selected.boxnowLockerName || `BOX NOW ${id}`,
-          address: address || null,
-        });
-      },
+    if (!open) return;
+
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== WIDGET_ORIGIN) return;
+      const data = event.data as BoxNowLocker | string | null;
+      if (!data) return;
+      if (data === 'closeIframe' || (typeof data === 'object' && data.boxnowClose === 'yes')) {
+        setOpen(false);
+        return;
+      }
+      if (typeof data !== 'object' || data.boxnowLockerId == null || data.boxnowLockerId === '') return;
+
+      const id = String(data.boxnowLockerId);
+      const address = [
+        data.boxnowLockerAddressLine1,
+        [data.boxnowLockerPostalCode, data.boxnowLockerAddressLine2].filter(Boolean).join(' '),
+      ]
+        .filter(Boolean)
+        .join(', ');
+      setOpen(false);
+      onSelect({
+        provider: 'boxnow',
+        id,
+        name: data.boxnowLockerName || `BOX NOW ${id}`,
+        address: address || null,
+      });
     };
 
-    // The script binds to the button when it loads, so load it after the config exists.
-    const existing = document.querySelector<HTMLScriptElement>(`script[src="${SCRIPT_SRC}"]`);
-    existing?.remove();
-    const script = document.createElement('script');
-    script.src = SCRIPT_SRC;
-    script.async = true;
-    document.head.appendChild(script);
-    return () => {
-      script.remove();
-    };
-  }, [containerId, buttonClass, zip, onSelect]);
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [open, onSelect]);
 
   return (
     <div>
       <button
         id={buttonId}
         type="button"
-        className={`${buttonClass} inline-flex min-h-11 items-center justify-center rounded-[--radius-md] border-2 border-teal-deep px-5 py-2.5 text-sm font-semibold text-text-dark hover:bg-teal-pale cursor-pointer`}
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+        className="inline-flex min-h-11 items-center justify-center rounded-[--radius-md] border-2 border-teal-deep px-5 py-2.5 text-sm font-semibold text-text-dark hover:bg-teal-pale cursor-pointer"
       >
         {t('openMap')}
       </button>
-      <div id={containerId} className="mt-3" />
+      {open && (
+        <div className="mt-3 h-[70vh] max-h-[620px] min-h-[420px] overflow-hidden rounded-[--radius-md] border border-teal-light">
+          <iframe
+            src={widgetUrl(zip?.trim() || undefined, locale === 'en' ? 'en' : 'hr')}
+            title={t('openMap')}
+            allow="geolocation"
+            className="h-full w-full border-0"
+          />
+        </div>
+      )}
     </div>
   );
 }
