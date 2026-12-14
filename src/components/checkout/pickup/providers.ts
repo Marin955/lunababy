@@ -26,7 +26,7 @@ export const PICKUP_PROVIDERS: PickupProvider[] = [
     id: 'boxnow',
     label: 'BOX NOW',
     finderUrl: 'https://boxnow.hr/',
-    hasWidget: Boolean(BOXNOW_PARTNER_ID),
+    hasWidget: true,
   },
 ];
 
