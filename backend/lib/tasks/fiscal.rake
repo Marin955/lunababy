@@ -9,15 +9,17 @@ namespace :fiscal do
     puts "Certificate: #{cert.subject}"
     puts "Issuer:      #{cert.issuer_name}"
     puts "Valid until: #{cert.not_after}"
-    puts "OIB in certificate: #{cert.oib.inspect} / FISCAL_OIB: #{ENV['FISCAL_OIB'].inspect}"
-    abort "OIB mismatch: CIS would reject every receipt (s005)" if ENV["FISCAL_OIB"].present? && cert.oib != ENV["FISCAL_OIB"]
+    # The same settings real receipts use (ENV, else Fiscal::Config::DEFAULTS).
+    puts "OIB in certificate: #{cert.oib.inspect} / seller OIB: #{Fiscal::Config.oib.inspect}"
+    abort "OIB mismatch: CIS would reject every receipt (s005)" if cert.oib != Fiscal::Config.oib
+    puts "Premises/device: #{Fiscal::Config.premises}/#{Fiscal::Config.device}"
 
     # A sample receipt that is never saved.
     order = Order.new(order_number: "LB-VERIFY", total: 3340)
     receipt = FiscalReceipt.new(order: order, kind: "sale", year: Time.current.year, sequence_number: 1,
-                                premises_code: ENV.fetch("FISCAL_PREMISES", "WEB1"), device_code: ENV.fetch("FISCAL_DEVICE", "1"),
+                                premises_code: Fiscal::Config.premises, device_code: Fiscal::Config.device,
                                 issued_at: Time.current, total: 3340, payment_code: "K",
-                                seller_oib: ENV.fetch("FISCAL_OIB", cert.oib), operator_oib: ENV.fetch("FISCAL_OPERATOR_OIB", cert.oib),
+                                seller_oib: Fiscal::Config.oib, operator_oib: Fiscal::Config.operator_oib,
                                 environment: Fiscal::Config.environment)
     receipt.zki = Fiscal::Zki.compute(certificate: cert, oib: receipt.seller_oib, issued_at: receipt.issued_at,
                                       sequence_number: 1, premises: receipt.premises_code, device: receipt.device_code, total_cents: 3340)
