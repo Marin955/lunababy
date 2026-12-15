@@ -52,6 +52,14 @@ RSpec.describe "Cash on delivery (pouzeće)", type: :request do
     expect(body).to include("43,40").or include("43.40")
   end
 
+  it "tells the shop about the order straight away" do
+    perform_enqueued_jobs { place_order }
+
+    alert = ActionMailer::Base.deliveries.find { |m| m.to == [ "info@lunababy.eu" ] }
+    expect(alert.subject).to end_with("43,40 € (pouzeće)")
+    expect(alert.body.decoded.force_encoding("UTF-8")).to include("kurir naplaćuje")
+  end
+
   it "records the payment when the admin marks the order delivered" do
     order = place_order
     %w[processing shipped delivered].each do |status|

@@ -2,8 +2,10 @@
 # committed; a failure to queue is logged rather than raised, so the customer
 # never gets an error for an order or status change that did succeed.
 module OrderNotifications
+  # Emails the customer their confirmation and the shop a new-order alert.
   def self.order_placed(order)
     enqueue { SendOrderConfirmationJob.perform_later(order.id) }
+    enqueue { SendNewOrderAlertJob.perform_later(order.id) }
   end
 
   # Sends the "shipped" email when the order has a shipment, otherwise a status update.
