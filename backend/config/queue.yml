@@ -6,7 +6,11 @@ default: &default
     - queues: "*"
       threads: 3
       processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
-      polling_interval: 0.1
+      # 2s (not the Rails default 0.1s): the DB is on Supabase, off Render, so
+      # every poll is billable egress. 0.1s = 10 polls/s against a remote DB was
+      # the bulk of Render's ~5.5 GB/mo bandwidth. Job start latency ~2s is fine
+      # for emails, fiscal-receipt retries and warehouse sync.
+      polling_interval: 2
 
 development:
   <<: *default
