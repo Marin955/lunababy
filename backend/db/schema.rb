@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_230000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_020000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -82,7 +82,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_230000) do
     t.text "short_description_hr"
     t.string "slug", null: false
     t.datetime "updated_at", null: false
+    t.string "warehouse_sku"
     t.index ["slug"], name: "index_bundles_on_slug", unique: true
+    t.index ["warehouse_sku"], name: "index_bundles_on_warehouse_sku", unique: true, where: "(warehouse_sku IS NOT NULL)"
   end
 
   create_table "fiscal_receipts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -197,11 +199,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_230000) do
     t.integer "total", null: false
     t.datetime "updated_at", null: false
     t.uuid "user_id"
+    t.integer "warehouse_attempts", default: 0, null: false
+    t.text "warehouse_error"
+    t.integer "warehouse_order_id"
+    t.datetime "warehouse_sent_at"
+    t.string "warehouse_state"
+    t.datetime "warehouse_synced_at"
     t.index ["order_number"], name: "index_orders_on_order_number", unique: true
     t.index ["promo_code_id"], name: "index_orders_on_promo_code_id"
     t.index ["shipping_method_id"], name: "index_orders_on_shipping_method_id"
     t.index ["stripe_checkout_session_id"], name: "index_orders_on_stripe_checkout_session_id", unique: true
     t.index ["user_id"], name: "index_orders_on_user_id"
+    t.index ["warehouse_order_id"], name: "index_orders_on_warehouse_order_id", unique: true, where: "(warehouse_order_id IS NOT NULL)"
   end
 
   create_table "products", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|

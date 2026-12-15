@@ -110,6 +110,7 @@ Detailed reference docs are in `agent_docs/`:
 - **[playwright.md](agent_docs/playwright.md)** — Using Playwright MCP for browser testing
 - **[fiscalization.md](agent_docs/fiscalization.md)** — Fiscal receipts (ZKI/JIR, CIS, PDF, storno), setup and checks
 - **[go-live.md](agent_docs/go-live.md)** — Switching Stripe to live and fiscal receipts to production
+- **[pakirko.md](agent_docs/pakirko.md)** — Warehouse integration: sending orders, status sync, what goes in which field
 
 ## Active Technologies
 - Ruby 3.x (Rails 8.1 API) + TypeScript 5 (Next.js 15.3 / React 19) + Rails 8.1, Next.js 15.3, React 19, Tailwind CSS 4, Zustand 5, next-intl 4.8, Alba 3.x (004-product-inventory-management)

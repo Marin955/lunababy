@@ -11,6 +11,8 @@ class Bundle < ApplicationRecord
   validates :name_en, presence: true
   validates :price, presence: true, numericality: { greater_than_or_equal_to: 0 }
   validates :discount_percent, numericality: { in: 0..100 }
+  # Pakirko's SKU for the box (sent on every order line); Pakirko allows 100 characters.
+  validates :warehouse_sku, uniqueness: true, length: { maximum: 100 }, allow_nil: true
 
   before_validation :apply_discount
   after_save :record_price_change, if: :saved_change_to_price?

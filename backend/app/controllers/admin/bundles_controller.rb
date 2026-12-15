@@ -26,7 +26,10 @@ module Admin
     def bundle_params
       params.permit(:active, :price, :original_price, :discount_percent, :name_hr, :name_en,
                     :short_description_hr, :short_description_en, :description_hr, :description_en,
-                    :badge, :position, :image_path)
+                    :badge, :position, :image_path, :warehouse_sku).tap do |permitted|
+        # An empty field clears the SKU (the unique index allows many NULLs, not many "").
+        permitted[:warehouse_sku] = permitted[:warehouse_sku].to_s.strip.presence if permitted.key?(:warehouse_sku)
+      end
     end
 
     def serialize_admin_bundle(bundle)
@@ -43,6 +46,7 @@ module Admin
         category: bundle.category,
         image_path: bundle.image_path,
         computed_stock_quantity: bundle.computed_stock_quantity,
+        warehouse_sku: bundle.warehouse_sku,
         items: bundle.bundle_items.includes(:product).map do |bi|
           {
             product_id: bi.product_id,

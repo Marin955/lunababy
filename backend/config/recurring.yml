@@ -23,3 +23,8 @@ production:
     class: RetryFiscalReceiptsJob
     queue: default
     schedule: every 10 minutes
+  # Sends orders Pakirko has not got yet and pulls their state back.
+  sync_warehouse_orders:
+    class: SyncWarehouseOrdersJob
+    queue: default
+    schedule: every 10 minutes

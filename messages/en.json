@@ -737,6 +737,8 @@
       "noOrders": "No orders found.",
       "orderDetail": "Order Detail",
       "orderNotFound": "Order not found.",
+      "customerNote": "Customer note",
+      "warehouse": {"title": "Pakirko (warehouse)", "state": "State in Pakirko", "id": "Pakirko order", "sentAt": "Sent", "syncedAt": "Last checked", "notSent": "The order has not been sent to Pakirko yet.", "send": "Send to Pakirko", "refresh": "Refresh state", "failed": "Failed."},
       "cod": {
         "title": "Cash on delivery",
         "collect": "The DPD courier collects {total} on delivery. Marking the order delivered records it as paid.",
@@ -755,6 +757,11 @@
       }
     },
     "bundles": {
+      "warehouseSku": "Pakirko SKU",
+      "warehouseSkuPlaceholder": "SKU from Pakirko",
+      "warehouseSkuMissing": "No SKU",
+      "warehouseSkuTaken": "Another box already has this SKU.",
+      "saveFailed": "Could not save.",
       "title": "Bundles",
       "stockQuantity": "Stock",
       "active": "Active",

@@ -94,6 +94,8 @@ interface AdminBundle {
   original_price: number | null;
   discount_percent: number;
   computed_stock_quantity: number;
+  /** Pakirko's SKU for the box; null until Pakirko assigns one. */
+  warehouse_sku: string | null;
   active: boolean;
   badge: string | null;
   category: string;
@@ -108,7 +110,7 @@ export async function fetchAdminBundles(token: string): Promise<AdminBundle[]> {
 
 export async function updateAdminBundle(
   id: string,
-  data: Partial<Pick<AdminBundle, 'price' | 'original_price' | 'discount_percent' | 'active'>>,
+  data: Partial<Pick<AdminBundle, 'price' | 'original_price' | 'discount_percent' | 'active' | 'warehouse_sku'>>,
   token: string
 ): Promise<AdminBundle> {
   const res = await api.patch<{ data: AdminBundle }>(`/admin/bundles/${id}`, data, { token });
@@ -172,6 +174,17 @@ export interface AdminFiscalReceipt {
 
 export async function stornoReceipt(orderNumber: string, token: string): Promise<void> {
   await api.post(`/admin/orders/${orderNumber}/storno_receipt`, {}, { token });
+}
+
+// Pakirko (the warehouse): send the order now, or read its state there now.
+export async function warehouseSubmit(orderNumber: string, token: string): Promise<Order> {
+  const res = await api.post<{ data: Order }>(`/admin/orders/${orderNumber}/warehouse_submit`, {}, { token });
+  return res.data;
+}
+
+export async function warehouseSync(orderNumber: string, token: string): Promise<Order> {
+  const res = await api.post<{ data: Order }>(`/admin/orders/${orderNumber}/warehouse_sync`, {}, { token });
+  return res.data;
 }
 
 // The admin API needs the bearer token, so the PDF is fetched and saved from a blob.

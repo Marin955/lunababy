@@ -46,6 +46,12 @@ OIB, premises, device, seller name and address come from `Fiscal::Config::DEFAUL
 `https://www.lunababy.eu` (Stripe's return URLs). SMTP must already work: receipts go out by email.
 Solid Queue runs inside Puma (`SOLID_QUEUE_IN_PUMA`); it sends receipts and runs the 10-minute retry.
 
+## 3b. Pakirko (warehouse)
+
+Set `PAKIRKO_ENABLED=true`, `PAKIRKO_BASE_URL`, `PAKIRKO_CLIENT_ID` and `PAKIRKO_CLIENT_SECRET` on Render, and
+enter each box's Pakirko SKU in Admin → Paketi. Orders for boxes without a SKU wait (shown on the order page)
+and go out automatically once the SKU is set. Details: [pakirko.md](pakirko.md).
+
 ## 4. Deploy and check (Render shell, after the deploy)
 
 ```bash

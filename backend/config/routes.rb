@@ -51,6 +51,8 @@ Rails.application.routes.draw do
         post :shipment
         post :storno_receipt
         get "receipts/:receipt_id", action: :receipt_pdf, as: :receipt_pdf
+        post :warehouse_submit
+        post :warehouse_sync
       end
     end
     resources :bundles, only: [ :index, :update ]
