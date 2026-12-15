@@ -273,7 +273,7 @@ bundles_data = [
   {
     slug: "first-bites", category: "feeding", emoji: "🥣",
     color_from: "gold-light", color_to: "blush-light",
-    price: 2990, position: 0,
+    price: 2990, position: 0, warehouse_sku: "LB-001",
     image_path: "/images/bundles/feeding-box.jpg",
     name_hr: "Prvi zalogaji", name_en: "First Bites",
     short_description_hr: "Osnove za prve obroke na žličicu",
@@ -289,7 +289,7 @@ bundles_data = [
   {
     slug: "first-bites-plus", category: "feeding", emoji: "🍼",
     color_from: "gold-light", color_to: "blush-light",
-    price: 4490, position: 1,
+    price: 4490, position: 1, warehouse_sku: "LB-002",
     image_path: "/images/bundles/feeding-box-large.jpg",
     name_hr: "Prvi zalogaji Plus", name_en: "First Bites Plus",
     short_description_hr: "Kompletan set za hranjenje, od bočice do zdjelice",
@@ -307,7 +307,7 @@ bundles_data = [
   {
     slug: "bubbles-and-cuddles", category: "bath", emoji: "🛁",
     color_from: "teal-pale", color_to: "teal-light",
-    price: 5990, position: 2,
+    price: 5990, position: 2, warehouse_sku: "LB-003",
     image_path: "/images/bundles/bath-box.jpg",
     name_hr: "Prvo kupanje", name_en: "Bubbles & Cuddles",
     short_description_hr: "Sve za sigurno i ugodno kupanje",
@@ -326,7 +326,7 @@ bundles_data = [
   {
     slug: "sweet-dreams", category: "sleep", emoji: "🌙",
     color_from: "teal-light", color_to: "lavender-light",
-    price: 2490, position: 3,
+    price: 2490, position: 3, warehouse_sku: "LB-004",
     image_path: "/images/bundles/sleep-box.jpg",
     name_hr: "Slatki snovi", name_en: "Sweet Dreams",
     short_description_hr: "Mala rutina za laku noć",
@@ -342,7 +342,7 @@ bundles_data = [
   {
     slug: "sweet-dreams-plus", category: "sleep", emoji: "🌙",
     color_from: "teal-light", color_to: "lavender-light",
-    badge: :popular, price: 8990, position: 4,
+    badge: :popular, price: 8990, position: 4, warehouse_sku: "LB-005",
     image_path: "/images/bundles/sleep-box-large.jpg",
     name_hr: "Slatki snovi Plus", name_en: "Sweet Dreams Plus",
     short_description_hr: "Mirne noći za bebe i roditelje",
