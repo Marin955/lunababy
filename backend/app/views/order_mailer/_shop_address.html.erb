@@ -1,0 +1,4 @@
+<%= order.shipping_first_name %> <%= order.shipping_last_name %><br>
+<% if order.shipping_company.present? %><%= order.shipping_company %><br><% end %>
+<%= order.shipping_street %><br>
+<%= order.shipping_postal_code %> <%= order.shipping_city %>

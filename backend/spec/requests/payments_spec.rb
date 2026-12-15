@@ -84,20 +84,22 @@ RSpec.describe "Stripe payments", type: :request do
       expect(order.stripe_payment_intent_id).to eq("pi_123")
       expect(order.paid_at).to be_present
 
-      mail = ActionMailer::Base.deliveries.last
-      expect(mail.to).to eq([ "buyer@example.com" ])
+      mail = ActionMailer::Base.deliveries.find { |m| m.to == [ "buyer@example.com" ] }
       expect(mail.subject).to start_with("Potvrda narudžbe LB-")
       expect(mail.reply_to).to eq([ "info@lunababy.eu" ])
+
+      alert = ActionMailer::Base.deliveries.find { |m| m.to == [ "info@lunababy.eu" ] }
+      expect(alert.subject).to start_with("Nova narudžba #{order.order_number}").and end_with("(plaćeno)")
     end
 
-    it "sends the confirmation only once when the event is delivered twice" do
+    it "emails the customer and the shop only once when the event is delivered twice" do
       order = place_order
 
       perform_enqueued_jobs do
         2.times { post_stripe_event("checkout.session.completed", id: order.stripe_checkout_session_id, payment_status: "paid") }
       end
 
-      expect(ActionMailer::Base.deliveries.size).to eq(1)
+      expect(ActionMailer::Base.deliveries.flat_map(&:to)).to contain_exactly("buyer@example.com", "info@lunababy.eu")
       expect(order.order_status_transitions.where(to_status: :confirmed).count).to eq(1)
     end
 

@@ -115,16 +115,18 @@ Returns: `{ code, valid, discount_type, value, discount_amount, label }` or `{ v
 ## Jobs (Solid Queue, PostgreSQL-backed)
 
 - **SendOrderConfirmationJob** — `OrderMailer.confirmation(order).deliver_now`
+- **SendNewOrderAlertJob** — `OrderMailer.new_order(order).deliver_now`, to the shop, once an order is paid or placed as cash on delivery
 - **SendOrderStatusUpdateJob** — ships `OrderMailer.shipped` or `.status_update` based on status
 
 ## Mailers
 
 **OrderMailer** (from: ENV["SMTP_FROM"] || "noreply@lunababy.eu"):
 - `confirmation(order)` — order summary email
+- `new_order(order)` — new-order alert to the shop (ENV["CONTACT_EMAIL"] || "info@lunababy.eu"), Croatian only, replies go to the customer
 - `status_update(order)` — status change notification
 - `shipped(order)` — tracking info email
 
-All templates are bilingual (HR/EN) based on order language.
+Customer templates are bilingual (HR/EN) based on order language.
 
 ## Routes Summary
 

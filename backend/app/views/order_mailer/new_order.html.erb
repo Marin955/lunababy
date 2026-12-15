@@ -1,0 +1,68 @@
+<% cell = "padding: 6px 0; border-bottom: 1px solid #eee;" %>
+<div style="font-family: Arial, sans-serif; font-size: 15px; line-height: 1.5; color: #333; max-width: 560px;">
+  <h1 style="font-size: 22px; margin: 0 0 4px;">Nova narudžba <%= @order.order_number %></h1>
+  <p style="margin: 0 0 16px;">
+    <% if @order.pay_by_cash_on_delivery? %>
+      <strong>Pouzeće</strong> – kurir naplaćuje <strong><%= money_hr(@order.total) %></strong>
+    <% else %>
+      <strong>Plaćeno online</strong> – <strong><%= money_hr(@order.total) %></strong>
+    <% end %>
+  </p>
+  <p style="margin: 0 0 24px;">
+    <a href="<%= @admin_url %>" style="display: inline-block; padding: 10px 18px; background: #356b75; color: #fff; text-decoration: none; border-radius: 6px;">Otvori narudžbu</a>
+  </p>
+
+  <% if @order.note.present? %>
+    <h2 style="font-size: 16px; margin: 0 0 4px;">Napomena kupca</h2>
+    <p style="margin: 0 0 24px; padding: 10px 12px; background: #f3f0f8; white-space: pre-wrap;"><%= @order.note %></p>
+  <% end %>
+
+  <h2 style="font-size: 16px; margin: 0 0 4px;">Paketi</h2>
+  <table style="width: 100%; border-collapse: collapse; margin: 0 0 24px;">
+    <% @order.order_items.includes(:bundle).each do |item| %>
+      <tr>
+        <td style="<%= cell %>"><strong><%= item.quantity %> ×</strong> <%= item.bundle_name %><% if item.bundle&.warehouse_sku.present? %> <span style="color: #777;">(<%= item.bundle.warehouse_sku %>)</span><% end %></td>
+        <td style="<%= cell %> text-align: right;"><%= money_hr(item.line_total) %></td>
+      </tr>
+    <% end %>
+    <% if @order.discount_amount.positive? %>
+      <tr>
+        <td style="<%= cell %>">Popust<% if @order.promo_code %> (<%= @order.promo_code.code %>)<% end %></td>
+        <td style="<%= cell %> text-align: right;">−<%= money_hr(@order.discount_amount) %></td>
+      </tr>
+    <% end %>
+    <tr>
+      <td style="<%= cell %>">Dostava</td>
+      <td style="<%= cell %> text-align: right;"><%= money_hr(@order.shipping_cost) %></td>
+    </tr>
+    <tr>
+      <td style="padding: 6px 0;"><strong>Ukupno</strong></td>
+      <td style="padding: 6px 0; text-align: right;"><strong><%= money_hr(@order.total) %></strong></td>
+    </tr>
+  </table>
+
+  <h2 style="font-size: 16px; margin: 0 0 4px;">Dostava</h2>
+  <p style="margin: 0 0 24px;">
+    <%= @order.shipping_method.name_hr %><br>
+    <% if @order.pickup_point? %>
+      <strong><%= @order.pickup_point_provider_name %> paketomat <%= @order.pickup_point_id %></strong><br>
+      <%= @order.pickup_point_name %>
+      <% if @order.pickup_point_address.present? %><br><%= @order.pickup_point_address %><% end %>
+    <% else %>
+      <%= render "order_mailer/shop_address", order: @order %>
+    <% end %>
+  </p>
+
+  <h2 style="font-size: 16px; margin: 0 0 4px;">Kupac</h2>
+  <p style="margin: 0 0 24px;">
+    <% if @order.pickup_point? %>
+      <%= render "order_mailer/shop_address", order: @order %><br>
+    <% else %>
+      <%= @order.customer_name %><br>
+    <% end %>
+    <%= mail_to @order.customer_email %>
+    <% if @order.shipping_phone.present? %><br><%= @order.shipping_phone %><% end %>
+  </p>
+
+  <p style="color: #888; font-size: 12px;">Odgovor na ovaj email ide kupcu.</p>
+</div>
