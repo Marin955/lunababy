@@ -64,6 +64,17 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
+      {/* Our story */}
+      <section className="max-w-3xl mx-auto px-6 pt-16">
+        <h2 className="font-heading text-3xl font-semibold text-text-dark mb-6 text-center">
+          {t('story.title')}
+        </h2>
+        <div className="space-y-4 font-body text-lg text-text-mid leading-relaxed">
+          {(t.raw('story.paragraphs') as string[]).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
 
       {/* Our Values */}
       <section className="max-w-4xl mx-auto px-6 py-16">

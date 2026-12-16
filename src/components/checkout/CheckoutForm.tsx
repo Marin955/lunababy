@@ -291,7 +291,6 @@ export default function CheckoutForm({
               type="tel"
               inputMode="tel"
               autoComplete="tel"
-              placeholder={t('form.phonePlaceholder')}
               required
               {...field('phone')}
             />

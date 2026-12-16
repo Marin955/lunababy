@@ -2,6 +2,10 @@
 
 ## Page Routes (src/app/[locale]/)
 
+Routes below are the English ones. Croatian URLs are translated (`/hr/o-nama/`, `/hr/kosarica/`, `/hr/paketi/...`):
+`src/lib/page-paths.ts` for pages, `src/lib/shop-paths.ts` for the shop. Link with the English route and
+`Link`/`useRouter` from `@/i18n/navigation` translate it; a new page needs an entry in `page-paths.ts`.
+
 ### Public
 | Route | Component Type | Description |
 |-------|---------------|-------------|
@@ -172,7 +176,7 @@ All monetary fields are **integer cents**.
 ## i18n Setup
 
 - Config: `src/i18n/routing.ts` (locales: hr, en; default: hr)
-- Navigation: `src/i18n/navigation.ts` (typed Link, useRouter, usePathname, redirect)
+- Navigation: `src/i18n/navigation.tsx` (Link, useRouter, usePathname; take and return English routes)
 - Server loader: `src/i18n/request.ts`
 - Messages: `messages/hr.json`, `messages/en.json` (~744 lines each)
 - Usage: `useTranslations('namespace')` in client, `getTranslations('namespace')` in server

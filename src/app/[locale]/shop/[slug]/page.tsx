@@ -133,7 +133,7 @@ export default async function BundleDetailPage({ params }: Props) {
             {bundle.description}
           </p>
 
-          {/* Buy box: price → lowest 30-day price → stock → quantity → add to cart → delivery */}
+          {/* Buy box: price → reference price → stock → quantity → add to cart → delivery */}
           <div className="flex flex-col gap-5 mb-10">
             <div>
               <div className="flex items-end gap-4">
@@ -159,10 +159,9 @@ export default async function BundleDetailPage({ params }: Props) {
                 </div>
               </div>
 
-              {/* Required by Croatian consumer protection law */}
-              {bundle.lowest_price_30_days != null && (
+              {bundle.reference_price != null && (
                 <p className="mt-2 text-[13px] text-text-mid">
-                  {t('lowestPrice30Days', { price: formatPrice(bundle.lowest_price_30_days, locale) })}
+                  {t('referencePrice', { price: formatPrice(bundle.reference_price, locale) })}
                 </p>
               )}
             </div>

@@ -71,21 +71,21 @@ puts "Seeding shipping methods..."
 # Same three methods as migration 20261213220000 (DPD, BOX NOW, DPD pouzeće).
 [
   {
-    slug: "dpd-standard", position: 0, carrier: "DPD", price: 350, free_threshold: 5000, estimated_days: "1-2",
+    slug: "dpd-standard", position: 0, carrier: "DPD", price: 350, free_threshold: 5000, estimated_days: "1-3",
     requires_pickup_point: false, cash_on_delivery: false,
     name_hr: "Standardna dostava DPD", name_en: "DPD Standard Delivery",
     description_hr: "DPD kurir dostavlja paket na vašu adresu.",
     description_en: "A DPD courier delivers the parcel to your address."
   },
   {
-    slug: "boxnow", position: 1, carrier: "BOX NOW", price: 250, free_threshold: 5000, estimated_days: "1-2",
+    slug: "boxnow", position: 1, carrier: "BOX NOW", price: 250, free_threshold: 5000, estimated_days: "1-3",
     requires_pickup_point: true, cash_on_delivery: false,
     name_hr: "BOX NOW paketomat", name_en: "BOX NOW Parcel Locker",
     description_hr: "Paket preuzimate u BOX NOW paketomatu koji odaberete, kad vam odgovara.",
     description_en: "Collect the parcel from the BOX NOW locker you choose, whenever suits you."
   },
   {
-    slug: "dpd-cod", position: 2, carrier: "DPD", price: 350, free_threshold: 5000, estimated_days: "1-2",
+    slug: "dpd-cod", position: 2, carrier: "DPD", price: 350, free_threshold: 5000, estimated_days: "1-3",
     requires_pickup_point: false, cash_on_delivery: true,
     name_hr: "Plaćanje pouzećem DPD", name_en: "DPD Cash on Delivery",
     description_hr: "DPD kurir dostavlja paket na vašu adresu, a narudžbu plaćate kuriru pri preuzimanju.",
@@ -213,9 +213,9 @@ products_data = [
   {
     sku: "3", slug: "baby-sleeping-sign",
     name_hr: "Beba spava znak", name_en: "Baby Sleeping Sign",
-    description_hr: "Dekorativni znak 'Beba spava' za vrata sobe.", description_en: "Decorative 'Baby Sleeping' door sign.",
+    description_hr: "Drveni znak za vrata, ručno izrađen u domaćoj radionici 3M Craft Studio iz Hrvatske.", description_en: "A wooden door sign, homemade by 3M Craft Studio from Croatia.",
     sex: :unisex, purchase_price: 100, purchase_price_with_vat: 125, msrp: 500,
-    supplier_name: "Magda i Darko",
+    supplier_name: "3M Craft Studio", image_path: "/images/products/baby-sleeping-sign.jpg",
     stock_quantity: 50, position: 12
   },
   {
@@ -251,6 +251,7 @@ Shipment.delete_all
 OrderItem.delete_all
 Order.delete_all
 BundleItem.delete_all
+BundlePriceChange.delete_all
 Bundle.delete_all
 Product.delete_all
 
@@ -260,8 +261,7 @@ products_data.each do |data|
   supplier_url = data[:supplier_url]
 
   # Download image from supplier page
-  image_path = download_product_image(supplier_url, slug)
-  data[:image_path] = image_path
+  data[:image_path] ||= download_product_image(supplier_url, slug)
 
   product = Product.create!(data)
   product_records[slug] = product
@@ -273,7 +273,7 @@ bundles_data = [
   {
     slug: "first-bites", category: "feeding", emoji: "🥣",
     color_from: "gold-light", color_to: "blush-light",
-    price: 2990, position: 0, warehouse_sku: "LB-001",
+    price: 4390, position: 0, warehouse_sku: "LB-001",
     image_path: "/images/bundles/feeding-box.jpg",
     name_hr: "Prvi zalogaji", name_en: "First Bites",
     short_description_hr: "Osnove za prve obroke na žličicu",
@@ -289,7 +289,7 @@ bundles_data = [
   {
     slug: "first-bites-plus", category: "feeding", emoji: "🍼",
     color_from: "gold-light", color_to: "blush-light",
-    price: 4490, position: 1, warehouse_sku: "LB-002",
+    price: 10_500, position: 1, warehouse_sku: "LB-002",
     image_path: "/images/bundles/feeding-box-large.jpg",
     name_hr: "Prvi zalogaji Plus", name_en: "First Bites Plus",
     short_description_hr: "Kompletan set za hranjenje, od bočice do zdjelice",
@@ -307,7 +307,7 @@ bundles_data = [
   {
     slug: "bubbles-and-cuddles", category: "bath", emoji: "🛁",
     color_from: "teal-pale", color_to: "teal-light",
-    price: 5990, position: 2, warehouse_sku: "LB-003",
+    price: 7000, position: 2, warehouse_sku: "LB-003",
     image_path: "/images/bundles/bath-box.jpg",
     name_hr: "Prvo kupanje", name_en: "Bubbles & Cuddles",
     short_description_hr: "Sve za sigurno i ugodno kupanje",
@@ -326,7 +326,7 @@ bundles_data = [
   {
     slug: "sweet-dreams", category: "sleep", emoji: "🌙",
     color_from: "teal-light", color_to: "lavender-light",
-    price: 2490, position: 3, warehouse_sku: "LB-004",
+    price: 3290, position: 3, warehouse_sku: "LB-004",
     image_path: "/images/bundles/sleep-box.jpg",
     name_hr: "Slatki snovi", name_en: "Sweet Dreams",
     short_description_hr: "Mala rutina za laku noć",
@@ -342,7 +342,7 @@ bundles_data = [
   {
     slug: "sweet-dreams-plus", category: "sleep", emoji: "🌙",
     color_from: "teal-light", color_to: "lavender-light",
-    badge: :popular, price: 8990, position: 4, warehouse_sku: "LB-005",
+    badge: :popular, price: 11_500, position: 4, warehouse_sku: "LB-005",
     image_path: "/images/bundles/sleep-box-large.jpg",
     name_hr: "Slatki snovi Plus", name_en: "Sweet Dreams Plus",
     short_description_hr: "Mirne noći za bebe i roditelje",

@@ -19,7 +19,7 @@ Implemented against the CIS technical specification **v2.7** (July 2026) and the
 6. **Storno:** admin order page → *Storniraj račun* → `StornoFiscalReceiptJob`: a new receipt with a new number and the
    negative total, emailed to the customer. The refund itself is done separately in Stripe.
 
-Payment codes: `K` card (incl. Apple/Google Pay), `O` other Stripe methods (PayPal, Revolut Pay), `G` cash on delivery.
+Payment codes: `K` card (incl. Apple/Google Pay), `O` other Stripe methods (Revolut Pay), `G` cash on delivery.
 
 ## Configuration (ENV)
 

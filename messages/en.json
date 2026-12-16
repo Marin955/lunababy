@@ -33,8 +33,6 @@
       "socialFollow": "Follow Us",
       "legalLinks": "Legal",
       "contactTitle": "Contact",
-      "withdrawal": "Right of withdrawal (14 days)",
-      "disputes": "Dispute resolution",
       "paymentMethods": "Payment methods",
       "oib": "OIB (tax no.): {value}"
     },
@@ -51,7 +49,7 @@
       "subtitle": "Discover our hand-picked bundles of premium baby products — perfect as a gift or a first set for new parents.",
       "cta": "Explore Bundles",
       "trustBadge1": "Free shipping over €50",
-      "trustBadge2": "30-day returns",
+      "trustBadge2": "14-day returns",
       "trustBadge3": "Secure payment",
       "imageAlt": "A baby playing beside a LunaBaby bath box"
     },
@@ -75,7 +73,7 @@
       "organic": "Carefully Chosen Products",
       "organicDesc": "We pick every item in our bundles with a focus on quality and gentle materials",
       "easyReturns": "Easy Returns",
-      "easyReturnsDesc": "30 days for exchange or refund",
+      "easyReturnsDesc": "14 days for exchange or refund",
       "safeTested": "Trusted Suppliers",
       "safeTestedDesc": "We source our products only from suppliers we trust"
     },
@@ -95,8 +93,8 @@
       "label": "Why shop with us",
       "shippingTitle": "Free delivery from {amount}",
       "shippingDesc": "On orders within Croatia",
-      "returnsTitle": "30-day returns",
-      "returnsDesc": "Extends your 14-day legal right of withdrawal",
+      "returnsTitle": "14-day returns",
+      "returnsDesc": "No reason needed",
       "paymentTitle": "Secure payment",
       "paymentDesc": "Card, Apple Pay, Google Pay and more, via Stripe"
     }
@@ -115,7 +113,7 @@
     },
     "reviews": "reviews",
     "addedToCart": "Added!",
-    "lowestPrice30Days": "Lowest price in the last 30 days: {price}",
+    "referencePrice": "Price on 16 November: {price}",
     "stock": {
       "inStock": "In stock",
       "lowStock": "{count, plural, one {Only # left} other {Only # left}}",
@@ -197,7 +195,6 @@
       "lastName": "Last Name",
       "email": "Email Address",
       "phone": "Phone",
-      "phonePlaceholder": "+385 9x xxx xxxx",
       "street": "Street Address",
       "streetPlaceholder": "e.g. Ilica 123",
       "postalCode": "Postal Code",
@@ -230,7 +227,7 @@
     },
     "paymentCancelled": "Payment was cancelled and the order was not placed. You can try again.",
     "redirecting": "Redirecting you to secure payment…",
-    "securePayment": "Pay by card, Apple Pay, Google Pay, Revolut Pay or PayPal on a secure Stripe page.",
+    "securePayment": "Pay by card, Apple Pay, Google Pay or Revolut Pay on a secure Stripe page.",
     "submit": "Place order and pay",
     "opensInNewTab": "(opens in a new tab)",
     "steps": {
@@ -284,9 +281,9 @@
   },
   "newsletter": {
     "title": "Join the LunaBaby Family",
-    "description": "Subscribe to our newsletter and get 10% off your first order.",
+    "description": "Subscribe to our newsletter and be among the first to hear about new bundles.",
     "placeholder": "Your email address",
-    "success": "Thanks for subscribing! Check your email for a discount code.",
+    "success": "Thanks for subscribing! We'll be in touch when we have news.",
     "error": "Please enter a valid email address.",
     "privacyNote": "We respect your privacy. You can unsubscribe at any time."
   },
@@ -294,6 +291,13 @@
     "title": "About Us",
     "heroTitle": "Gentleness in Every Detail",
     "heroSubtitle": "We carefully choose every product in our bundles, with a focus on safety and quality.",
+    "story": {
+      "title": "Our Story",
+      "paragraphs": [
+        "LunaBaby is a young company that grew out of a simple idea: to put together baby gift boxes that look lovely at first sight and are useful every day. We know how wide the choice of baby products is and how much time it takes, so we decided to take that part on ourselves.",
+        "In every bundle we combine carefully chosen products for feeding, bath time or sleep that go well together. We pack the boxes so they are ready to give, whether you're surprising friends who are expecting or getting the first things ready for your own baby. We're only just getting started and every suggestion helps us improve, so feel free to get in touch."
+      ]
+    },
     "ourValues": {
       "title": "Our Values",
       "value1": {
@@ -315,11 +319,11 @@
       },
       {
         "question": "What payment methods do you accept?",
-        "answer": "Online payments are handled by Stripe. We accept Visa, Mastercard, Maestro and American Express cards, plus Apple Pay, Google Pay, Revolut Pay and PayPal. Your card details never pass through our servers. If you choose \"DPD Cash on Delivery\", you pay the DPD courier when the parcel arrives."
+        "answer": "Online payments are handled by Stripe. We accept Visa, Mastercard, Maestro and American Express cards, plus Apple Pay, Google Pay and Revolut Pay. Your card details never pass through our servers. If you choose \"DPD Cash on Delivery\", you pay the DPD courier when the parcel arrives."
       },
       {
         "question": "How long does delivery take?",
-        "answer": "Delivery by DPD or to a BOX NOW parcel locker within Croatia usually takes 1–2 business days. Orders placed by 2:00 PM on a business day ship the same day. Exact times for each method are shown at checkout and on our Shipping page."
+        "answer": "Delivery by DPD or to a BOX NOW parcel locker within Croatia usually takes 1–3 business days. Orders placed by 2:00 PM on a business day ship the same day. Exact times for each method are shown at checkout and on our Shipping page."
       },
       {
         "question": "How much does shipping cost?",
@@ -331,11 +335,11 @@
       },
       {
         "question": "What is your return policy?",
-        "answer": "You have a legal right to withdraw from the purchase within 14 days of receiving your parcel, without giving a reason. On top of that, we offer a voluntary 30-day return or exchange for unused products in their original packaging. We refund you within 14 days of receiving your withdrawal notice. Return shipping is paid by you unless the mistake was ours. Full details are in our Terms of Sale."
+        "answer": "You have a legal right to withdraw from the purchase within 14 days of receiving your parcel, without giving a reason. We refund you within 14 days of receiving your withdrawal notice. Return shipping is paid by you unless the mistake was ours. Full details are in our Terms of Sale."
       },
       {
         "question": "How do I return a product?",
-        "answer": "Email us at {email} or call {phone} and include your order number. You can use the withdrawal form in our Terms of Sale, but you don't have to. We'll send you the return address. Pack the product, ideally in its original packaging, and send it no later than 14 days after your withdrawal notice. We'll let you know once your return has been processed."
+        "answer": "Email us at {email} or call {phone} and include your order number. We'll send you the return address. Pack the product, ideally in its original packaging, and send it no later than 14 days after your withdrawal notice. We'll let you know once your return has been processed."
       },
       {
         "question": "Can I customize the bundle contents?",
@@ -376,30 +380,19 @@
     "title": "Returns Policy",
     "overview": {
       "title": "Overview",
-      "description": "We want you to be completely happy with your purchase. That's why, on top of your legal 14-day right of withdrawal, we offer a voluntary 30-day return or exchange. The voluntary period is in addition to your legal right and doesn't limit it in any way."
+      "description": "We want you to be completely happy with your purchase. If a bundle isn't right for you, you can return it within 14 days of receiving it, without giving a reason."
     },
     "legal": {
       "title": "Your legal right of withdrawal (14 days)",
       "description": "You can withdraw from the contract without giving a reason within 14 days of receiving your parcel. You may open and examine the product as far as needed to establish its nature, characteristics and functioning. We refund your money, including the standard delivery cost, no later than 14 days after receiving your withdrawal notice.",
-      "link": "Full details and the withdrawal form are in our <link>Terms of Sale</link>."
-    },
-    "conditions": {
-      "title": "Voluntary return conditions (up to 30 days)",
-      "note": "These conditions apply to returns after the legal 14-day period. During the first 14 days, the legal rules above apply.",
-      "items": [
-        "Tell us about the return within 30 days of receiving your order.",
-        "The product must be unused and in its original packaging.",
-        "All original tags and labels must be intact.",
-        "The product must not have been washed, worn or used in any way.",
-        "Include your order number or receipt with the return."
-      ]
+      "link": "Full details are in our <link>Terms of Sale</link>."
     },
     "process": {
       "title": "Return Process",
       "steps": [
         {
           "title": "Get in touch",
-          "description": "Email us at {email} or call {phone} and include your order number. For a legal withdrawal you can use the form in our Terms of Sale, but you don't have to."
+          "description": "Email us at {email} or call {phone} and include your order number."
         },
         {
           "title": "Receive instructions",
@@ -418,11 +411,11 @@
     "refund": {
       "title": "Refunds",
       "description": "We refund you without undue delay and no later than 14 days after receiving your withdrawal notice, using the same payment method you used for the purchase. We may hold the refund until we've received the product or proof that you've sent it. For card payments, your bank may need a few more business days before the amount shows in your account.",
-      "shippingCosts": "If you withdraw within the legal 14-day period, we also refund the cost of delivery to you, up to the price of our cheapest standard delivery. For voluntary returns after 14 days, delivery costs aren't refunded. Return shipping is paid by you unless the mistake was ours (wrong, damaged or faulty product) — in that case we cover all costs."
+      "shippingCosts": "Along with the product price, we also refund the cost of delivery to you, up to the price of our cheapest standard delivery. Return shipping is paid by you unless the mistake was ours (wrong, damaged or faulty product) — in that case we cover all costs."
     },
     "exchange": {
       "title": "Exchanges",
-      "description": "If you'd like to swap your bundle for a different one, get in touch and we'll be happy to help. We cover the cost of sending the replacement, and ship it within 1–2 business days of receiving your return."
+      "description": "If you'd like to swap your bundle for a different one, get in touch within 14 days of receiving it and we'll be happy to help. We cover the cost of sending the replacement, and ship it within 1–2 business days of receiving your return."
     },
     "exceptions": {
       "title": "Exceptions",
@@ -579,7 +572,7 @@
     },
     "returns": {
       "title": "Returns | LunaBaby",
-      "description": "14-day right of withdrawal plus a voluntary 30-day return or exchange policy at LunaBaby."
+      "description": "Returns and exchanges within 14 days of receiving your LunaBaby order."
     },
     "contact": {
       "title": "Contact | LunaBaby",
@@ -942,14 +935,13 @@
       "title": "Prices",
       "paragraphs": [
         "All prices are in euros (EUR) and are final. Shipping is not included in product prices; it is shown at checkout before you pay.",
-        "When a price is reduced, we also show the lowest price of the product in the 30 days before the reduction.",
         "Prices may change. Your order is charged at the price shown when you placed it."
       ]
     },
     "payment": {
       "title": "Payment",
       "paragraphs": [
-        "You pay online when you order or, if you choose \"DPD Cash on Delivery\", to the DPD courier when the parcel arrives. Online payments are processed by Stripe, a licensed payment service provider. You can pay by card (Visa, Mastercard, Maestro, American Express), Apple Pay, Google Pay, Revolut Pay or PayPal. Which methods are available may depend on your device and browser.",
+        "You pay online when you order or, if you choose \"DPD Cash on Delivery\", to the DPD courier when the parcel arrives. Online payments are processed by Stripe, a licensed payment service provider. You can pay by card (Visa, Mastercard, Maestro, American Express), Apple Pay, Google Pay or Revolut Pay. Which methods are available may depend on your device and browser.",
         "You enter your card details directly on Stripe's secure page. They never pass through our servers and we don't store them.",
         "Your payment is taken when you pay. If we can't deliver your order, we refund the full amount to the same payment method."
       ]
@@ -966,33 +958,11 @@
       "title": "Right of withdrawal",
       "paragraphs": [
         "As a consumer, you have the right to withdraw from the contract within 14 days without giving any reason, under the Croatian Consumer Protection Act and Directive 2011/83/EU. The period starts on the day you, or a person you name (other than the carrier), receive the goods. If your order arrives in several parcels, it starts when you receive the last one.",
-        "To withdraw, send us a clear statement, for example by email to <mail>{email}</mail>. You can use the form below, but you don't have to. You meet the deadline if you send your statement before it expires.",
+        "To withdraw, send us a clear statement, for example by email to <mail>{email}</mail>. You meet the deadline if you send your statement before it expires.",
         "After you withdraw, we refund everything you paid, including the cost of delivery to you (except any extra cost if you chose a delivery method more expensive than our cheapest standard delivery), without undue delay and no later than 14 days after we receive your statement. We use the same payment method you used, unless we expressly agree otherwise, and we don't charge any fee for the refund. We may hold the refund until we've received the goods or proof that you've sent them, whichever comes first.",
         "Send the goods back without undue delay and no later than 14 days after you sent us your withdrawal statement. You pay the direct cost of returning the goods. You are only liable for any loss in value caused by handling beyond what was needed to establish their nature, characteristics and functioning.",
         "The right of withdrawal does not apply to sealed goods that are not suitable for return for health protection or hygiene reasons if they were unsealed after delivery."
-      ],
-      "goodwill": {
-        "title": "Voluntary 30-day returns",
-        "text": "In addition to your legal right, we offer a voluntary 30-day period from delivery to return or exchange unused goods in their original packaging. It extends your legal right and doesn't replace it: during the first 14 days, the legal rules above always apply. Conditions and the process are described on our <returns>Returns</returns> page."
-      },
-      "form": {
-        "title": "Model withdrawal form",
-        "intro": "Fill in and send this form only if you want to withdraw from the contract. You can copy the text and paste it into an email.",
-        "copy": "Copy text",
-        "copied": "Copied",
-        "lines": [
-          "MODEL WITHDRAWAL FORM",
-          "To: {recipient}",
-          "I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract of sale of the following goods:",
-          "Order number:",
-          "Ordered on (*) / received on (*):",
-          "Name of consumer(s):",
-          "Address of consumer(s):",
-          "Signature of consumer(s) (only if this form is sent on paper):",
-          "Date:",
-          "(*) Delete as appropriate."
-        ]
-      }
+      ]
     },
     "warranty": {
       "title": "Liability for defects and guarantees",
