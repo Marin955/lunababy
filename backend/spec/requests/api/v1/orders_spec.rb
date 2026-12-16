@@ -72,18 +72,43 @@ RSpec.describe "API V1 Orders", type: :request do
       expect(json["total"]).to eq(3990 - 399 + 350)
     end
 
-    it "decrements product stock" do
+    it "takes the ordered boxes off the box's stock, not off the products inside" do
       product = bundle.bundle_items.first.product
-      initial_stock = product.stock_quantity
+      params = valid_order_params.merge(items: [ { bundle_id: bundle.id, quantity: 2 } ])
+
+      expect { post "/api/v1/orders", params: params }.to change { bundle.reload.stock_quantity }.by(-2)
+      expect(response).to have_http_status(:created)
+      expect(product.reload.stock_quantity).to eq(100)
+    end
+
+    it "does not touch the stock of a box that shares products with the ordered one" do
+      plus = create(:bundle, stock_quantity: 5)
+      bundle.bundle_items.each { |item| create(:bundle_item, bundle: plus, product: item.product) }
+
+      expect { post "/api/v1/orders", params: valid_order_params }.not_to change { plus.reload.stock_quantity }
+    end
+
+    it "sells the last box but not one more" do
+      bundle.update!(stock_quantity: 1)
 
       post "/api/v1/orders", params: valid_order_params
-
       expect(response).to have_http_status(:created)
-      expect(product.reload.stock_quantity).to eq(initial_stock - bundle.bundle_items.first.quantity)
+      expect(bundle.reload.stock_quantity).to eq(0)
+
+      post "/api/v1/orders", params: valid_order_params
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
+
+    it "adds up the same box on two lines when checking stock" do
+      bundle.update!(stock_quantity: 3)
+      params = valid_order_params.merge(items: [ { bundle_id: bundle.id, quantity: 2 }, { bundle_id: bundle.id, quantity: 2 } ])
+
+      expect { post "/api/v1/orders", params: params }.not_to change { bundle.reload.stock_quantity }
+      expect(response.parsed_body["error"]).to include("Insufficient stock")
     end
 
     it "rejects order with out-of-stock bundle" do
-      bundle.bundle_items.each { |bi| bi.product.update!(stock_quantity: 0) }
+      bundle.update!(stock_quantity: 0)
 
       post "/api/v1/orders", params: valid_order_params
 

@@ -223,7 +223,7 @@ export interface AdminDashboard {
   orders_by_status: Record<string, number>;
   revenue_total: number;
   recent_orders: AdminRecentOrder[];
-  low_stock_products: AdminLowStockProduct[];
+  low_stock_bundles: AdminLowStockBundle[];
 }
 
 export interface AdminRecentOrder {
@@ -236,13 +236,11 @@ export interface AdminRecentOrder {
   created_at: string;
 }
 
-export interface AdminLowStockProduct {
+export interface AdminLowStockBundle {
   id: string;
   name_hr: string;
   name_en: string;
   stock_quantity: number;
-  low_stock_threshold: number;
-  bundles: string[];
 }
 
 // Admin product

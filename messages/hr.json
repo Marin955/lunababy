@@ -705,7 +705,7 @@
       "totalOrders": "Ukupno narudžbi",
       "revenue": "Prihod",
       "recentOrders": "Nedavne narudžbe",
-      "lowStock": "Nizke zalihe",
+      "lowStock": "Niske zalihe paketa",
       "loadError": "Greška pri učitavanju."
     },
     "orders": {
@@ -754,6 +754,7 @@
       "warehouseSkuPlaceholder": "SKU iz Pakirka",
       "warehouseSkuMissing": "Nema SKU-a",
       "warehouseSkuTaken": "Taj SKU već ima drugi paket.",
+      "stockInvalid": "Zaliha mora biti cijeli broj, 0 ili više.",
       "saveFailed": "Spremanje nije uspjelo.",
       "title": "Paketi",
       "stockQuantity": "Zaliha",
@@ -801,6 +802,7 @@
     },
     "products": {
       "title": "Proizvodi",
+      "stockNote": "Zaliha proizvoda služi samo za evidenciju. Koliko se paketa može prodati, određuje zaliha paketa u kartici Paketi.",
       "name": "Naziv",
       "sku": "SKU",
       "sex": "Spol",

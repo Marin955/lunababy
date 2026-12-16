@@ -26,7 +26,7 @@ module Admin
     def bundle_params
       params.permit(:active, :price, :original_price, :discount_percent, :name_hr, :name_en,
                     :short_description_hr, :short_description_en, :description_hr, :description_en,
-                    :badge, :position, :image_path, :warehouse_sku).tap do |permitted|
+                    :badge, :position, :image_path, :warehouse_sku, :stock_quantity).tap do |permitted|
         # An empty field clears the SKU (the unique index allows many NULLs, not many "").
         permitted[:warehouse_sku] = permitted[:warehouse_sku].to_s.strip.presence if permitted.key?(:warehouse_sku)
       end
@@ -45,7 +45,7 @@ module Admin
         badge: bundle.badge,
         category: bundle.category,
         image_path: bundle.image_path,
-        computed_stock_quantity: bundle.computed_stock_quantity,
+        stock_quantity: bundle.stock_quantity,
         warehouse_sku: bundle.warehouse_sku,
         items: bundle.bundle_items.includes(:product).map do |bi|
           {

@@ -35,7 +35,8 @@ function ProductsContent() {
 
   return (
     <>
-      <h1 className="font-heading text-3xl font-semibold text-text-dark mb-6">{t('title')}</h1>
+      <h1 className="font-heading text-3xl font-semibold text-text-dark mb-2">{t('title')}</h1>
+      <p className="text-sm text-text-mid mb-6">{t('stockNote')}</p>
       {loading ? (
         <div className="animate-pulse h-64 bg-gray-100 rounded-[--radius-md]" />
       ) : (

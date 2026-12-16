@@ -273,7 +273,7 @@ bundles_data = [
   {
     slug: "first-bites", category: "feeding", emoji: "🥣",
     color_from: "gold-light", color_to: "blush-light",
-    price: 4390, position: 0, warehouse_sku: "LB-001",
+    price: 4390, position: 0, warehouse_sku: "LB-001", stock_quantity: 9,
     image_path: "/images/bundles/feeding-box.jpg",
     name_hr: "Prvi zalogaji", name_en: "First Bites",
     short_description_hr: "Osnove za prve obroke na žličicu",
@@ -289,7 +289,7 @@ bundles_data = [
   {
     slug: "first-bites-plus", category: "feeding", emoji: "🍼",
     color_from: "gold-light", color_to: "blush-light",
-    price: 10_500, position: 1, warehouse_sku: "LB-002",
+    price: 10_500, position: 1, warehouse_sku: "LB-002", stock_quantity: 5,
     image_path: "/images/bundles/feeding-box-large.jpg",
     name_hr: "Prvi zalogaji Plus", name_en: "First Bites Plus",
     short_description_hr: "Kompletan set za hranjenje, od bočice do zdjelice",
@@ -307,7 +307,7 @@ bundles_data = [
   {
     slug: "bubbles-and-cuddles", category: "bath", emoji: "🛁",
     color_from: "teal-pale", color_to: "teal-light",
-    price: 7000, position: 2, warehouse_sku: "LB-003",
+    price: 7000, position: 2, warehouse_sku: "LB-003", stock_quantity: 14,
     image_path: "/images/bundles/bath-box.jpg",
     name_hr: "Prvo kupanje", name_en: "Bubbles & Cuddles",
     short_description_hr: "Sve za sigurno i ugodno kupanje",
@@ -326,7 +326,7 @@ bundles_data = [
   {
     slug: "sweet-dreams", category: "sleep", emoji: "🌙",
     color_from: "teal-light", color_to: "lavender-light",
-    price: 3290, position: 3, warehouse_sku: "LB-004",
+    price: 3290, position: 3, warehouse_sku: "LB-004", stock_quantity: 7,
     image_path: "/images/bundles/sleep-box.jpg",
     name_hr: "Slatki snovi", name_en: "Sweet Dreams",
     short_description_hr: "Mala rutina za laku noć",
@@ -342,7 +342,7 @@ bundles_data = [
   {
     slug: "sweet-dreams-plus", category: "sleep", emoji: "🌙",
     color_from: "teal-light", color_to: "lavender-light",
-    badge: :popular, price: 11_500, position: 4, warehouse_sku: "LB-005",
+    badge: :popular, price: 11_500, position: 4, warehouse_sku: "LB-005", stock_quantity: 5,
     image_path: "/images/bundles/sleep-box-large.jpg",
     name_hr: "Slatki snovi Plus", name_en: "Sweet Dreams Plus",
     short_description_hr: "Mirne noći za bebe i roditelje",
@@ -373,7 +373,7 @@ bundles_data.each do |data|
     )
   end
 
-  puts "  Created bundle: #{bundle.name_hr} (#{bundle.bundle_items.count} items, computed stock: #{bundle.computed_stock_quantity})"
+  puts "  Created bundle: #{bundle.name_hr} (#{bundle.bundle_items.count} items, stock: #{bundle.stock_quantity})"
 end
 
 puts "\nSeed complete!"

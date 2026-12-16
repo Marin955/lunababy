@@ -47,7 +47,7 @@ function DashboardContent() {
           <RecentOrdersTable orders={dashboard.recent_orders} />
         </div>
         <div>
-          <LowStockAlerts products={dashboard.low_stock_products} />
+          <LowStockAlerts bundles={dashboard.low_stock_bundles ?? []} />
         </div>
       </div>
     </>

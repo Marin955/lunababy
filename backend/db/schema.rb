@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_180000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -81,10 +81,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_150000) do
     t.text "short_description_en"
     t.text "short_description_hr"
     t.string "slug", null: false
+    t.integer "stock_quantity", default: 0, null: false
     t.datetime "updated_at", null: false
     t.string "warehouse_sku"
     t.index ["slug"], name: "index_bundles_on_slug", unique: true
     t.index ["warehouse_sku"], name: "index_bundles_on_warehouse_sku", unique: true, where: "(warehouse_sku IS NOT NULL)"
+    t.check_constraint "stock_quantity >= 0", name: "bundles_stock_quantity_not_negative"
   end
 
   create_table "fiscal_receipts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|

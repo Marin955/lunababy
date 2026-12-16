@@ -5,7 +5,6 @@ RSpec.describe "Stripe payments", type: :request do
 
   let!(:shipping) { create(:shipping_method, slug: "standard", price: 350) }
   let!(:bundle) { create(:bundle, :with_items, price: 3990) }
-  let(:product) { bundle.bundle_items.first.product }
 
   let(:order_params) do
     {
@@ -63,7 +62,7 @@ RSpec.describe "Stripe payments", type: :request do
     it "releases the order and its stock when Stripe cannot start the payment" do
       allow(Stripe::Checkout::Session).to receive(:create).and_raise(Stripe::APIConnectionError, "down")
 
-      expect { post "/api/v1/orders", params: order_params }.not_to change { product.reload.stock_quantity }
+      expect { post "/api/v1/orders", params: order_params }.not_to change { bundle.reload.stock_quantity }
       expect(response).to have_http_status(:bad_gateway)
       expect(Order.last).to be_cancelled
     end
@@ -112,15 +111,15 @@ RSpec.describe "Stripe payments", type: :request do
     end
 
     it "cancels the order and restores stock when the session expires" do
-      stock_before = product.stock_quantity
+      stock_before = bundle.stock_quantity
       order = place_order
-      expect(product.reload.stock_quantity).to be < stock_before
+      expect(bundle.reload.stock_quantity).to be < stock_before
 
       post_stripe_event("checkout.session.expired", id: order.stripe_checkout_session_id)
 
       expect(order.reload).to be_cancelled
       expect(order).to be_payment_expired
-      expect(product.reload.stock_quantity).to eq(stock_before)
+      expect(bundle.reload.stock_quantity).to eq(stock_before)
     end
 
     it "rejects events with a bad signature" do
@@ -150,7 +149,7 @@ RSpec.describe "Stripe payments", type: :request do
     end
 
     it "cancels the order and releases stock when the customer goes back from Stripe" do
-      stock_before = product.stock_quantity
+      stock_before = bundle.stock_quantity
       order = place_order
       allow(Stripe::Checkout::Session).to receive(:retrieve)
         .and_return(fake_checkout_session(id: order.stripe_checkout_session_id))
@@ -161,7 +160,7 @@ RSpec.describe "Stripe payments", type: :request do
       expect(response).to have_http_status(:no_content)
       expect(Stripe::Checkout::Session).to have_received(:expire).with(order.stripe_checkout_session_id)
       expect(order.reload).to be_cancelled
-      expect(product.reload.stock_quantity).to eq(stock_before)
+      expect(bundle.reload.stock_quantity).to eq(stock_before)
     end
 
     it "ignores abandon requests for unknown ids" do
