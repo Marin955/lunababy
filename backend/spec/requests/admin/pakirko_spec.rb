@@ -36,7 +36,7 @@ RSpec.describe "Admin Pakirko controls", type: :request do
     order = create(:order, :with_items, :confirmed, payment_status: :paid)
     order.order_items.first.bundle.update!(warehouse_sku: "LB-BOX-1")
     stub_request(:post, "#{base}/oauth/token").to_return(status: 200, body: { access_token: "tok", expires_in: 3600 }.to_json)
-    stub_request(:get, "#{base}/meta-data/order").to_return(status: 200, body: { data: { type: "order", keys: [] } }.to_json)
+    stub_request(:get, "#{base}/meta-data/order").to_return(status: 200, body: { data: { type: "order", patterns: [], keys: [] } }.to_json)
     stub_request(:post, "#{base}/workflows/2/orders").to_return(status: 201, body: { data: { id: 7001, state: { name: "New" } } }.to_json)
 
     with_pakirko { post "/admin/orders/#{order.order_number}/warehouse_submit", headers: auth_headers(admin) }

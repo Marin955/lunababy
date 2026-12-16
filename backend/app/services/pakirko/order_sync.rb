@@ -42,8 +42,7 @@ module Pakirko
       end
 
       body = payload.to_h
-      allowed = MetaData.allowed("order", client: client)
-      meta = payload.meta_data.slice(*allowed.to_a)
+      meta = MetaData.permitted("order", payload.meta_data, client: client)
       body[:meta_data] = meta if meta.any?
 
       remember!(order, client.create_order(body))

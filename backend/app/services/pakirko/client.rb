@@ -55,14 +55,16 @@ module Pakirko
       request(:post, "/orders/#{order_id}/transitions/#{transition_id}", { data: data }).fetch("data", {})
     end
 
-    # The meta_data keys this client may read and write for a record type
-    # ("order", "product"), as a Set of strings. Empty until Pakirko enables keys.
-    def meta_keys(type)
-      request(:get, "/meta-data/#{type}").dig("data", "keys").to_a.map(&:to_s).to_set
+    # The meta_data keys this client may use on a record type ("order",
+    # "order_line", "product"), as patterns where "*" matches any characters.
+    # (The response's "keys" are only the ones our records already have, so a
+    # new account has none there: they do not say what is allowed.)
+    def meta_patterns(type)
+      request(:get, "/meta-data/#{type}").dig("data", "patterns").to_a.map(&:to_s)
     rescue Error => e
       raise unless e.not_found? # an older deployment without the endpoint: no keys
 
-      Set.new
+      []
     end
 
     private

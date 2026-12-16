@@ -109,16 +109,62 @@ RSpec.describe "Pakirko warehouse integration" do
       expect(create_call).to have_been_made.once
     end
 
-    it "sends the enabled meta keys as structured meta_data, and only those" do
-      order = order_with_box(shipping_method: create(:shipping_method, slug: "dpd-standard"))
+    # What GET /meta-data/order answers for our live client: patterns are what we
+    # may send, keys only what earlier orders already have.
+    def enable_meta(patterns = %w[boxNowLocationId glsDeliveryPointId paymentMethod codAmount])
       stub_request(:get, "#{base}/meta-data/order")
-        .to_return(status: 200, body: { data: { type: "order", keys: %w[shipping_method cod_amount] } }.to_json)
+        .to_return(status: 200, body: { data: { type: "order", patterns: patterns, keys: [] } }.to_json)
+    end
+
+    def expect_sent_meta(order, meta)
       create_call = stub_request(:post, "#{base}/workflows/2/orders")
-                    .with(body: hash_including("meta_data" => { "shipping_method" => "dpd_standard" }))
+                    .with { |req| JSON.parse(req.body)["meta_data"] == meta }
                     .to_return(status: 201, body: pakirko_order)
 
       expect(described_class.submit!(order)).to be(true)
       expect(create_call).to have_been_made.once
+    end
+
+    it "sends the BOX NOW locker id and the payment method as meta_data" do
+      enable_meta
+      order = order_with_box(shipping_method: create(:shipping_method, :pickup), pickup_point_provider: "boxnow",
+                             pickup_point_id: "9328", pickup_point_name: "BOX NOW Zagreb - Importanne Galleria",
+                             pickup_point_address: "Trg Drage Iblera 10, 10000 Zagreb")
+
+      expect_sent_meta(order, "boxNowLocationId" => 9328, "paymentMethod" => "stripe")
+    end
+
+    it "leaves out a locker id that is not a number, which Pakirko does not take" do
+      enable_meta
+      order = order_with_box(shipping_method: create(:shipping_method, :pickup), pickup_point_provider: "boxnow",
+                             pickup_point_id: "Importanne", pickup_point_name: "Importanne")
+
+      expect_sent_meta(order, "paymentMethod" => "stripe")
+    end
+
+    it "sends the cash to collect as meta_data, in euros" do
+      enable_meta
+      order = order_with_box(shipping_method: create(:shipping_method, :cash_on_delivery), total: 4840,
+                             payment_method: :cash_on_delivery, payment_status: :unpaid)
+
+      expect_sent_meta(order, "paymentMethod" => "cod", "codAmount" => 48.4)
+    end
+
+    it "sends only the meta keys Pakirko allows, reading * as a wildcard" do
+      enable_meta(%w[cod* payment])
+      order = order_with_box(shipping_method: create(:shipping_method, :cash_on_delivery), total: 4840,
+                             payment_method: :cash_on_delivery, payment_status: :unpaid)
+
+      expect_sent_meta(order, "codAmount" => 48.4)
+    end
+
+    it "holds the order for the next sync when the allowed meta keys cannot be read" do
+      order = order_with_box
+      stub_request(:get, "#{base}/meta-data/order").to_return(status: 503, body: { message: "Down" }.to_json)
+
+      expect(described_class.submit!(order)).to be(false)
+      expect(order.reload).to have_attributes(warehouse_order_id: nil, warehouse_error: "Down")
+      expect(WebMock).not_to have_requested(:post, "#{base}/workflows/2/orders")
     end
 
     it "sends no meta_data while Pakirko has no keys enabled for us" do

@@ -32,31 +32,32 @@ Pakirko stocks the finished boxes and assigns each one a SKU. Enter it in **Admi
 Pakirko SKU**. An order containing a box without a SKU is not sent; its Pakirko panel says which box, and the
 10-minute sync sends it once the SKU is filled in. Lines carry the box price and the box name (line remark).
 
-## Structured meta_data (auto-activates when Pakirko enables keys)
+## Structured meta_data
 
-Since API change 2026.11 (2026-12-13) Pakirko supports `meta_data` on orders: named values under keys it
-enables **per client**. `GET /meta-data/order` lists the keys we may use (`Pakirko::MetaData`); today it is
-empty, so we send no structured data and 422s like "Your client may not access the meta key …" are avoided.
-We always build these keys (`Pakirko::OrderPayload#meta_data`) and send the subset Pakirko has enabled:
+Orders carry `meta_data`: named values under keys Pakirko enables **per client**. `GET /meta-data/order`
+returns `patterns` (the keys we may use, `*` is a wildcard) and `keys` (only the ones our orders already have;
+do not use it to decide what is allowed). `Pakirko::MetaData` caches the patterns for 10 minutes and
+`Pakirko::OrderPayload#meta_data` builds the values; only allowed keys are sent, because Pakirko refuses an
+order with any other. Enabled on our live client, in the format Pakirko gave us (2026-12-16):
 
-| key | value |
+| key | what we send |
 | --- | --- |
-| `shipping_method` | `dpd_standard`, `boxnow`, `dpd_cod` (the method slug) |
-| `shipping_carrier` | `DPD` or `BOX NOW` |
-| `cod_amount` | amount to collect, e.g. `33.40` (only cash on delivery) |
-| `parcel_locker_id` | BOX NOW locker id |
-| `parcel_locker_name` | BOX NOW locker name |
-| `order_number` | our order number |
+| `boxNowLocationId` | number: the BOX NOW locker id from their map widget, e.g. `9328` (BOX NOW orders only) |
+| `paymentMethod` | `"stripe"` (card) or `"cod"` |
+| `codAmount` | number: euros to collect, e.g. `33.4` (cash on delivery only) |
+| `glsDeliveryPointId` | text; not sent, we do not offer GLS |
 
-**To switch structured data on:** ask Pakirko to enable exactly these key names on our client. No code change
-is needed; the next 10-minute sync (or a resend) starts including the enabled keys. Check what is enabled with
-`bin/rails pakirko:status`. The free text below is kept regardless, as the warehouse-readable fallback.
+`paymentMethod` must be one of: bacs, cheque, cod, corvuspay, erste, gift_card, manual, monri, paypal, prepaid,
+shopify_payments, stripe. The API does not check this: it also stored `"card"` and a locker id sent as text.
+
+If the allowed keys cannot be read, the order is not sent without them: the error shows on the order page and
+the 10-minute sync tries again. There is no key for the carrier, so DPD is only named in the free text.
 
 ## What the warehouse sees in the free-text fields (and why)
 
-Pakirko accepts only its documented fields and **silently drops everything else** (`carrier`, `cod_amount`,
-`parcel_locker_id`...). Until the meta keys above are enabled, the delivery details go into the free-text
-fields that Pakirko stores and shows (`Pakirko::OrderPayload`):
+Pakirko accepts only its documented fields and **silently drops everything else** (`carrier`...). So besides
+the meta data above, the delivery details are also written into the free-text fields that Pakirko stores and
+shows (`Pakirko::OrderPayload`):
 
 | Pakirko field (limit) | Content |
 | --- | --- |
@@ -76,8 +77,8 @@ written out in the remarks.
 | Variable | Value |
 | --- | --- |
 | `PAKIRKO_ENABLED` | `true` |
-| `PAKIRKO_BASE_URL` | e.g. `https://acceptance.wms.pakirko.hr/api/merchant/v1` (Pakirko gives the production URL) |
-| `PAKIRKO_CLIENT_ID`, `PAKIRKO_CLIENT_SECRET` | OAuth client credentials from Pakirko |
+| `PAKIRKO_BASE_URL` | live `https://wms.pakirko.hr/api/merchant/v1`, test `https://acceptance.wms.pakirko.hr/api/merchant/v1` |
+| `PAKIRKO_CLIENT_ID`, `PAKIRKO_CLIENT_SECRET` | OAuth client credentials from Pakirko; live and test have separate ones |
 | `PAKIRKO_WORKFLOW_ID` | optional, default `2` ("Sales Order") |
 
 Nothing is sent without `PAKIRKO_ENABLED=true` and all three required values.
@@ -92,7 +93,7 @@ transition and it starts working with no code change.
 
 ## Limits and what to ask Pakirko for
 
-- **Enable the meta keys** listed above (exact names), so structured data replaces the free text.
+- **How they tell a DPD order**, as there is no meta key for the carrier.
 - **Grant the transition to the Cancelled state**, so we can cancel after picking starts.
 - **Tracking numbers / carrier:** still not in the API, so the "shipped" email has no tracking link.
 - No webhooks: status comes from the 10-minute poll (Pakirko allows 120 requests/min; each run reads at most
@@ -100,8 +101,10 @@ transition and it starts working with no code change.
 
 ## Checking the connection
 
-`bin/rails pakirko:status` prints whether it is configured, the token scopes, and the meta keys Pakirko has
+`bin/rails pakirko:status` prints whether it is configured and the meta keys Pakirko has
 enabled for each type. Sends no orders.
 
 Tested end to end against the acceptance API on 2026-12-14 (BOX NOW card order, DPD cash on delivery, resend,
-cancel, and the meta-data lookup); test data deleted afterwards.
+cancel, and the meta-data lookup); test data deleted afterwards. On 2026-12-16 the live
+API accepted and stored `boxNowLocationId` and `paymentMethod` on a BOX NOW test order; `codAmount` and
+`paymentMethod: "cod"` have not been tried on the API yet.
