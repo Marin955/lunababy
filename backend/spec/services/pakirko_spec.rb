@@ -111,7 +111,7 @@ RSpec.describe "Pakirko warehouse integration" do
 
     # What GET /meta-data/order answers for our live client: patterns are what we
     # may send, keys only what earlier orders already have.
-    def enable_meta(patterns = %w[boxNowLocationId glsDeliveryPointId paymentMethod codAmount])
+    def enable_meta(patterns = %w[shippingMethod boxNowLocationId paymentMethod codAmount])
       stub_request(:get, "#{base}/meta-data/order")
         .to_return(status: 200, body: { data: { type: "order", patterns: patterns, keys: [] } }.to_json)
     end
@@ -125,13 +125,13 @@ RSpec.describe "Pakirko warehouse integration" do
       expect(create_call).to have_been_made.once
     end
 
-    it "sends the BOX NOW locker id and the payment method as meta_data" do
+    it "sends BOX NOW, the locker id and the payment method as meta_data" do
       enable_meta
       order = order_with_box(shipping_method: create(:shipping_method, :pickup), pickup_point_provider: "boxnow",
                              pickup_point_id: "9328", pickup_point_name: "BOX NOW Zagreb - Importanne Galleria",
                              pickup_point_address: "Trg Drage Iblera 10, 10000 Zagreb")
 
-      expect_sent_meta(order, "boxNowLocationId" => 9328, "paymentMethod" => "stripe")
+      expect_sent_meta(order, "shippingMethod" => "box-now", "boxNowLocationId" => 9328, "paymentMethod" => "stripe")
     end
 
     it "leaves out a locker id that is not a number, which Pakirko does not take" do
@@ -139,15 +139,15 @@ RSpec.describe "Pakirko warehouse integration" do
       order = order_with_box(shipping_method: create(:shipping_method, :pickup), pickup_point_provider: "boxnow",
                              pickup_point_id: "Importanne", pickup_point_name: "Importanne")
 
-      expect_sent_meta(order, "paymentMethod" => "stripe")
+      expect_sent_meta(order, "shippingMethod" => "box-now", "paymentMethod" => "stripe")
     end
 
-    it "sends the cash to collect as meta_data, in euros" do
+    it "sends DPD and the cash to collect as meta_data, in euros" do
       enable_meta
       order = order_with_box(shipping_method: create(:shipping_method, :cash_on_delivery), total: 4840,
                              payment_method: :cash_on_delivery, payment_status: :unpaid)
 
-      expect_sent_meta(order, "paymentMethod" => "cod", "codAmount" => 48.4)
+      expect_sent_meta(order, "shippingMethod" => "dpd", "paymentMethod" => "cod", "codAmount" => 48.4)
     end
 
     it "sends only the meta keys Pakirko allows, reading * as a wildcard" do
