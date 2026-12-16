@@ -113,7 +113,7 @@
     },
     "reviews": "recenzija",
     "addedToCart": "Dodano!",
-    "referencePrice": "Cijena na 16.11.: {price}",
+    "referencePrice": "Cijena na 16.12.: {price}",
     "stock": {
       "inStock": "Na zalihi",
       "lowStock": "{count, plural, one {Još samo # komad} few {Još samo # komada} other {Još samo # komada}}",

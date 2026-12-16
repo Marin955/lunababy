@@ -24,7 +24,7 @@ export interface Bundle {
 export interface BundleDetail extends Bundle {
   description: string;
   stock_quantity: number;
-  /** Price on 16 November 2026, in cents ("Cijena na 16.11."). Null for bundles added later. */
+  /** Price on 16 December 2026, in cents ("Cijena na 16.12."). Null for bundles added later. */
   reference_price: number | null;
   items: BundleItem[];
 }

@@ -28,8 +28,10 @@ class Bundle < ApplicationRecord
     active && stock_quantity > 0
   end
 
-  # The product page shows what the box cost on this day ("Cijena na 16.11.").
-  REFERENCE_PRICE_DATE = Date.new(2026, 11, 16)
+  # The product page shows what the box cost on this day ("Cijena na 16.12."), the
+  # anchor price (sidrena cijena). It is the day the current prices took effect.
+  # The date is also written out in messages/*.json (bundle.referencePrice).
+  REFERENCE_PRICE_DATE = Date.new(2026, 12, 16)
 
   # The price in effect at the end of REFERENCE_PRICE_DATE (Croatian time), or nil
   # for a box that was not on sale yet.

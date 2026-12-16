@@ -113,7 +113,7 @@
     },
     "reviews": "reviews",
     "addedToCart": "Added!",
-    "referencePrice": "Price on 16 November: {price}",
+    "referencePrice": "Price on 16 December: {price}",
     "stock": {
       "inStock": "In stock",
       "lowStock": "{count, plural, one {Only # left} other {Only # left}}",
