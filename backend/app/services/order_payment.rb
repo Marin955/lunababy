@@ -76,14 +76,9 @@ module OrderPayment
   end
 
   def self.restore_stock!(order)
-    items = order.order_items.includes(bundle: :bundle_items)
-    needed = Hash.new(0)
-    items.each do |item|
-      item.bundle&.bundle_items&.each { |bi| needed[bi.product_id] += bi.quantity * item.quantity }
-    end
-
-    Product.lock.where(id: needed.keys).order(:id).each do |product|
-      product.update!(stock_quantity: product.stock_quantity + needed[product.id])
+    quantities = order.order_items.group(:bundle_id).sum(:quantity)
+    Bundle.lock.where(id: quantities.keys).order(:id).each do |bundle|
+      bundle.update!(stock_quantity: bundle.stock_quantity + quantities[bundle.id])
     end
   end
   private_class_method :restore_stock!

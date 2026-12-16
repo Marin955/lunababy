@@ -16,13 +16,13 @@ RSpec.describe "Admin Bundles", type: :request do
       expect(slugs).to include("sleep-bundle", "hidden-bundle")
     end
 
-    it "returns computed_stock_quantity for bundles" do
+    it "returns the stock of each box" do
+      bundle.update!(stock_quantity: 9)
       get "/admin/bundles", headers: auth_headers(admin)
 
       expect(response).to have_http_status(:ok)
       data = response.parsed_body["data"].find { |b| b["slug"] == "sleep-bundle" }
-      expect(data["computed_stock_quantity"]).to be_a(Integer)
-      expect(data["computed_stock_quantity"]).to be > 0
+      expect(data["stock_quantity"]).to eq(9)
     end
 
     it "returns 403 for non-admin" do
@@ -45,6 +45,23 @@ RSpec.describe "Admin Bundles", type: :request do
 
       expect(response).to have_http_status(:ok)
       expect(bundle.reload.price).to eq(7990)
+    end
+
+    it "sets the box's stock and logs the change" do
+      bundle.update!(stock_quantity: 9)
+
+      patch "/admin/bundles/#{bundle.id}", params: { stock_quantity: 12 }, headers: auth_headers(admin)
+
+      expect(response.parsed_body.dig("data", "stock_quantity")).to eq(12)
+      expect(AdminAuditLog.last.change_data).to include("before" => { "stock_quantity" => 9 }, "after" => { "stock_quantity" => 12 })
+    end
+
+    it "refuses negative or empty stock" do
+      [ -1, "" ].each do |value|
+        patch "/admin/bundles/#{bundle.id}", params: { stock_quantity: value }, headers: auth_headers(admin)
+        expect(response).to have_http_status(:unprocessable_content)
+      end
+      expect(bundle.reload.stock_quantity).to eq(100)
     end
 
     it "returns 403 for non-admin" do

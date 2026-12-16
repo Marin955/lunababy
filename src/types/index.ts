@@ -24,7 +24,7 @@ export interface Bundle {
 export interface BundleDetail extends Bundle {
   description: string;
   stock_quantity: number;
-  /** Price on 16 November 2026, in cents ("Cijena na 16.11."). Null for bundles added later. */
+  /** Price on 16 December 2026, in cents ("Cijena na 16.12."). Null for bundles added later. */
   reference_price: number | null;
   items: BundleItem[];
 }
@@ -223,7 +223,7 @@ export interface AdminDashboard {
   orders_by_status: Record<string, number>;
   revenue_total: number;
   recent_orders: AdminRecentOrder[];
-  low_stock_products: AdminLowStockProduct[];
+  low_stock_bundles: AdminLowStockBundle[];
 }
 
 export interface AdminRecentOrder {
@@ -236,13 +236,11 @@ export interface AdminRecentOrder {
   created_at: string;
 }
 
-export interface AdminLowStockProduct {
+export interface AdminLowStockBundle {
   id: string;
   name_hr: string;
   name_en: string;
   stock_quantity: number;
-  low_stock_threshold: number;
-  bundles: string[];
 }
 
 // Admin product

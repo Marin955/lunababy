@@ -11,27 +11,27 @@ class Bundle < ApplicationRecord
   validates :name_en, presence: true
   validates :price, presence: true, numericality: { greater_than_or_equal_to: 0 }
   validates :discount_percent, numericality: { in: 0..100 }
+  # Packed boxes ready to sell. The products inside have their own counts, which do not limit sales.
+  validates :stock_quantity, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   # Pakirko's SKU for the box (sent on every order line); Pakirko allows 100 characters.
   validates :warehouse_sku, uniqueness: true, length: { maximum: 100 }, allow_nil: true
 
   before_validation :apply_discount
   after_save :record_price_change, if: :saved_change_to_price?
 
+  LOW_STOCK_THRESHOLD = 5
+
   scope :active, -> { where(active: true) }
-
-  def computed_stock_quantity
-    items = bundle_items.includes(:product).to_a
-    return 0 if items.empty?
-
-    items.map { |bi| bi.product.stock_quantity / bi.quantity }.min
-  end
+  scope :low_stock, -> { where(stock_quantity: ..LOW_STOCK_THRESHOLD) }
 
   def in_stock?
-    active && computed_stock_quantity > 0
+    active && stock_quantity > 0
   end
 
-  # The product page shows what the box cost on this day ("Cijena na 16.11.").
-  REFERENCE_PRICE_DATE = Date.new(2026, 11, 16)
+  # The product page shows what the box cost on this day ("Cijena na 16.12."), the
+  # anchor price (sidrena cijena). It is the day the current prices took effect.
+  # The date is also written out in messages/*.json (bundle.referencePrice).
+  REFERENCE_PRICE_DATE = Date.new(2026, 12, 16)
 
   # The price in effect at the end of REFERENCE_PRICE_DATE (Croatian time), or nil
   # for a box that was not on sale yet.

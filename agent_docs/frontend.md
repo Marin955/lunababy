@@ -71,7 +71,7 @@ Routes below are the English ones. Croatian URLs are translated (`/hr/o-nama/`, 
 - **AdminNav.tsx** — Tab navigation
 - **DashboardStats.tsx** — Revenue & order count cards
 - **RecentOrdersTable.tsx** — Last 5 orders
-- **LowStockAlerts.tsx** — Bundles below threshold
+- **LowStockAlerts.tsx** — Active boxes with 5 or fewer left
 - **AdminOrdersTable.tsx** — Paginated, filterable order list
 - **AdminBundlesTable.tsx** — Editable: price (EUR input), discount %, computed sale price, stock, active
 - **AdminPromoTable.tsx** — Promo code list

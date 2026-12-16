@@ -41,10 +41,9 @@ RSpec.describe "API V1 Orders: terms and pickup points", type: :request do
     end
 
     it "does not reserve stock for a rejected order" do
-      product = bundle.bundle_items.first.product
       expect {
         post "/api/v1/orders", params: order_params(shipping_method: home_delivery, terms_accepted: false)
-      }.not_to change { product.reload.stock_quantity }
+      }.not_to change { bundle.reload.stock_quantity }
     end
 
     it "stores when the terms were accepted" do

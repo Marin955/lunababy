@@ -77,28 +77,26 @@ class OrderCreationService
     raise Error, "Items are required" if items.blank?
 
     bundle_ids = items.map { |i| i[:bundle_id] || resolve_bundle_id(i[:slug]) }
-    bundles = Bundle.includes(bundle_items: :product).where(id: bundle_ids).index_by(&:id)
+    # Locked in ID order, so two orders for the same boxes cannot deadlock.
+    bundles = Bundle.lock.where(id: bundle_ids).order(:id).index_by(&:id)
 
-    # Collect all product IDs needed across all bundles and lock them (sorted by ID to prevent deadlocks)
-    all_product_ids = bundles.values.flat_map { |b| b.bundle_items.map(&:product_id) }.uniq
-    locked_products = Product.lock.where(id: all_product_ids).order(:id).index_by(&:id)
-
-    items.map do |item|
+    entries = items.map do |item|
       bundle_id = item[:bundle_id] || resolve_bundle_id(item[:slug])
       bundle = bundles[bundle_id]
       raise Error, "Bundle not found: #{item[:slug] || item[:bundle_id]}" unless bundle
 
-      quantity = item[:quantity].to_i
+      { bundle: bundle, quantity: item[:quantity].to_i }
+    end
 
-      # Validate stock for each product in the bundle
-      bundle.bundle_items.each do |bi|
-        product = locked_products[bi.product_id]
-        needed = bi.quantity * quantity
-        raise Error, "#{product.name_hr} is out of stock" if product.stock_quantity <= 0
-        raise Error, "Insufficient stock for #{product.name_hr}" if product.stock_quantity < needed
-      end
+    validate_stock!(entries)
+    entries
+  end
 
-      { bundle: bundle, quantity: quantity }
+  # Per box, not per line: the same box can be on two lines.
+  def validate_stock!(entries)
+    entries.group_by { |entry| entry[:bundle] }.each do |bundle, lines|
+      raise Error, "#{bundle.name_hr} is out of stock" if bundle.stock_quantity <= 0
+      raise Error, "Insufficient stock for #{bundle.name_hr}" if bundle.stock_quantity < lines.sum { |line| line[:quantity] }
     end
   end
 
@@ -193,13 +191,7 @@ class OrderCreationService
   def decrement_stock!(bundles)
     bundles.each do |entry|
       bundle = entry[:bundle]
-      order_qty = entry[:quantity]
-
-      bundle.bundle_items.each do |bi|
-        product = bi.product
-        needed = bi.quantity * order_qty
-        product.update!(stock_quantity: product.stock_quantity - needed)
-      end
+      bundle.update!(stock_quantity: bundle.stock_quantity - entry[:quantity])
     end
   end
 

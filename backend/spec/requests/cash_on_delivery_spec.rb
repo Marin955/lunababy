@@ -6,7 +6,6 @@ RSpec.describe "Cash on delivery (pouzeće)", type: :request do
   let!(:cod) { create(:shipping_method, :cash_on_delivery, price: 350) }
   let!(:admin) { create(:user, :admin) }
   let!(:bundle) { create(:bundle, :with_items, price: 3990) }
-  let(:product) { bundle.bundle_items.first.product }
 
   let(:order_params) do
     {
@@ -39,7 +38,7 @@ RSpec.describe "Cash on delivery (pouzeće)", type: :request do
   end
 
   it "holds the stock like any other order" do
-    expect { place_order }.to change { product.reload.stock_quantity }.by(-bundle.bundle_items.first.quantity)
+    expect { place_order }.to change { bundle.reload.stock_quantity }.by(-1)
   end
 
   it "emails the confirmation straight away, with the amount to pay the courier" do

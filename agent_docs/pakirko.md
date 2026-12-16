@@ -32,6 +32,9 @@ Pakirko stocks the finished boxes and assigns each one a SKU. Enter it in **Admi
 Pakirko SKU**. An order containing a box without a SKU is not sent; its Pakirko panel says which box, and the
 10-minute sync sends it once the SKU is filled in. Lines carry the box price and the box name (line remark).
 
+The shop counts packed boxes too (**Zaliha** in Admin → Paketi), separately from Pakirko: their API only lets us
+read inventory and nothing syncs the two. When boxes are delivered to Pakirko, update both.
+
 ## Structured meta_data
 
 Orders carry `meta_data`: named values under keys Pakirko enables **per client**. `GET /meta-data/order`

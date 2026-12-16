@@ -93,7 +93,8 @@ interface AdminBundle {
   price: number;
   original_price: number | null;
   discount_percent: number;
-  computed_stock_quantity: number;
+  /** Packed boxes ready to sell. */
+  stock_quantity: number;
   /** Pakirko's SKU for the box; null until Pakirko assigns one. */
   warehouse_sku: string | null;
   active: boolean;
@@ -110,7 +111,7 @@ export async function fetchAdminBundles(token: string): Promise<AdminBundle[]> {
 
 export async function updateAdminBundle(
   id: string,
-  data: Partial<Pick<AdminBundle, 'price' | 'original_price' | 'discount_percent' | 'active' | 'warehouse_sku'>>,
+  data: Partial<Pick<AdminBundle, 'price' | 'original_price' | 'discount_percent' | 'active' | 'warehouse_sku' | 'stock_quantity'>>,
   token: string
 ): Promise<AdminBundle> {
   const res = await api.patch<{ data: AdminBundle }>(`/admin/bundles/${id}`, data, { token });

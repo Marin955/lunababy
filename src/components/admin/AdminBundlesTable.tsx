@@ -18,13 +18,15 @@ interface EditValues {
   discount_percent: number;
   active: boolean;
   warehouse_sku: string;
+  /** As typed, so the field can be emptied while editing. */
+  stock_quantity: string;
 }
 
 export default function AdminBundlesTable({ bundles, onUpdated }: AdminBundlesTableProps) {
   const t = useTranslations('admin.bundles');
   const token = useAuthStore((state) => state.token);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [editValues, setEditValues] = useState<EditValues>({ price: 0, discount_percent: 0, active: true, warehouse_sku: '' });
+  const [editValues, setEditValues] = useState<EditValues>({ price: 0, discount_percent: 0, active: true, warehouse_sku: '', stock_quantity: '' });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -35,6 +37,7 @@ export default function AdminBundlesTable({ bundles, onUpdated }: AdminBundlesTa
       discount_percent: bundle.discount_percent,
       active: bundle.active,
       warehouse_sku: bundle.warehouse_sku ?? '',
+      stock_quantity: String(bundle.stock_quantity),
     });
     setError(null);
   }
@@ -46,8 +49,13 @@ export default function AdminBundlesTable({ bundles, onUpdated }: AdminBundlesTa
     return editValues.price;
   }
 
-  async function saveEdit(id: string) {
+  async function saveEdit(bundle: AdminBundle) {
     if (!token || saving) return;
+    const stock = editValues.stock_quantity.trim();
+    if (!/^\d+$/.test(stock)) {
+      setError(t('stockInvalid'));
+      return;
+    }
     setSaving(true);
     try {
       const payload: Record<string, unknown> = {
@@ -62,7 +70,9 @@ export default function AdminBundlesTable({ bundles, onUpdated }: AdminBundlesTa
         payload.price = editValues.price;
         payload.original_price = null;
       }
-      const updated = await updateAdminBundle(id, payload, token);
+      // Only when changed here: an order may have lowered the stock since this page loaded.
+      if (Number(stock) !== bundle.stock_quantity) payload.stock_quantity = Number(stock);
+      const updated = await updateAdminBundle(bundle.id, payload, token);
       onUpdated(updated);
       setEditingId(null);
       setError(null);
@@ -177,12 +187,20 @@ export default function AdminBundlesTable({ bundles, onUpdated }: AdminBundlesTa
                   )}
                 </td>
 
-                {/* Computed stock (read-only) */}
                 <td className="px-4 py-3 text-right">
-                  <span className={bundle.computed_stock_quantity <= 5 ? 'text-red-600 font-semibold' : ''}>
-                    {bundle.computed_stock_quantity}
-                  </span>
-                  <span className="text-xs text-text-light ml-1">(auto)</span>
+                  {isEditing ? (
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      value={editValues.stock_quantity}
+                      onChange={(e) => setEditValues((prev) => ({ ...prev, stock_quantity: e.target.value }))}
+                      aria-label={t('stock')}
+                      className="w-20 px-2 py-1 border border-gray-200 rounded text-right text-sm"
+                    />
+                  ) : (
+                    <span className={bundle.stock_quantity <= 5 ? 'text-red-600 font-semibold' : ''}>{bundle.stock_quantity}</span>
+                  )}
                 </td>
 
                 <td className="px-4 py-3 text-center">
@@ -203,7 +221,7 @@ export default function AdminBundlesTable({ bundles, onUpdated }: AdminBundlesTa
                 <td className="px-4 py-3 text-right">
                   {isEditing ? (
                     <div className="flex gap-2 justify-end">
-                      <button type="button" onClick={() => saveEdit(bundle.id)} disabled={saving} className="text-xs text-teal-deep font-medium cursor-pointer disabled:opacity-50">
+                      <button type="button" onClick={() => saveEdit(bundle)} disabled={saving} className="text-xs text-teal-deep font-medium cursor-pointer disabled:opacity-50">
                         {saving ? '...' : t('save')}
                       </button>
                       <button type="button" onClick={() => setEditingId(null)} className="text-xs text-text-light cursor-pointer">

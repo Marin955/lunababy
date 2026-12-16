@@ -11,9 +11,11 @@
 ### Bundle
 - `has_many :bundle_items` (dependent: destroy), `has_many :order_items` (restrict)
 - Enum: `badge` (new=0, popular=1, sale=2) with prefix `badge_`
-- Validates: slug uniqueness, name_hr/name_en presence, price >= 0, discount_percent 0..100
+- Validates: slug uniqueness, name_hr/name_en presence, price >= 0, discount_percent 0..100, stock_quantity >= 0
+- `stock_quantity`: packed boxes ready to sell. The only number that limits sales; products have their own
+  `stock_quantity`, kept for the owner's records and not touched by orders
 - Callback: `before_validation :apply_discount` — computes price from original_price × (1 - discount_percent/100)
-- Scopes: `active`, `in_stock`
+- Scopes: `active`, `low_stock` (5 or fewer)
 
 ### BundleItem
 - `belongs_to :bundle`, default scope: `order(:position)`
@@ -84,7 +86,7 @@
 
 ### Admin Controllers (all require admin role)
 
-**DashboardController** — stats: total_orders, orders_by_status, revenue_total, recent_orders, low_stock
+**DashboardController** — stats: total_orders, orders_by_status, revenue_total, recent_orders, low_stock_bundles
 
 **OrdersController** — index (filterable: status, date_from/to, search), show (with items/shipment/transitions), status (with valid transition enforcement), shipment (creates + auto-sets shipped status)
 
@@ -101,7 +103,7 @@ Transaction-wrapped workflow:
 3. Validate promo code (if provided)
 4. Calculate discount, shipping (free_threshold + free_shipping promo)
 5. Create order + order_items
-6. Decrement stock, increment promo usage
+6. Decrement box stock (put back by `OrderPayment.release!` if the customer does not pay), increment promo usage
 7. Save address if authenticated + save_address flag
 8. Enqueue confirmation email
 

@@ -1,7 +1,8 @@
 class BundleDetailSerializer
   include Alba::Resource
 
-  attributes :id, :slug, :price, :original_price, :discount_percent, :category, :emoji, :color_from, :color_to, :image_path
+  attributes :id, :slug, :price, :original_price, :discount_percent, :category, :emoji, :color_from, :color_to, :image_path,
+             :stock_quantity
 
   attribute :badge do |bundle|
     bundle.badge
@@ -25,10 +26,6 @@ class BundleDetailSerializer
 
   attribute :reference_price do |bundle|
     bundle.reference_price
-  end
-
-  attribute :stock_quantity do |bundle|
-    bundle.computed_stock_quantity
   end
 
   many :bundle_items, key: :items, resource: BundleItemSerializer do |bundle|

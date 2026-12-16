@@ -14,6 +14,7 @@ FactoryBot.define do
     color_to { "lavender-light" }
     active { true }
     position { 0 }
+    stock_quantity { 100 }
 
     trait :with_items do
       after(:create) do |bundle|
@@ -22,11 +23,7 @@ FactoryBot.define do
     end
 
     trait :out_of_stock do
-      after(:create) do |bundle|
-        bundle.bundle_items.each do |bi|
-          bi.product.update!(stock_quantity: 0)
-        end
-      end
+      stock_quantity { 0 }
     end
 
     trait :inactive do

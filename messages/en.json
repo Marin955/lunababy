@@ -113,7 +113,7 @@
     },
     "reviews": "reviews",
     "addedToCart": "Added!",
-    "referencePrice": "Price on 16 November: {price}",
+    "referencePrice": "Price on 16 December: {price}",
     "stock": {
       "inStock": "In stock",
       "lowStock": "{count, plural, one {Only # left} other {Only # left}}",
@@ -754,6 +754,7 @@
       "warehouseSkuPlaceholder": "SKU from Pakirko",
       "warehouseSkuMissing": "No SKU",
       "warehouseSkuTaken": "Another box already has this SKU.",
+      "stockInvalid": "Stock must be a whole number, 0 or more.",
       "saveFailed": "Could not save.",
       "title": "Bundles",
       "stockQuantity": "Stock",
@@ -801,6 +802,7 @@
     },
     "products": {
       "title": "Products",
+      "stockNote": "Product stock is for your records only. How many boxes can be sold depends on the box stock in the Bundles tab.",
       "name": "Name",
       "sku": "SKU",
       "sex": "Sex",
