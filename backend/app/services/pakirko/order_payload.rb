@@ -1,10 +1,9 @@
 module Pakirko
   # Turns an order into Pakirko's "create sales order" request.
   #
-  # The locker, payment method and cash to collect go into meta_data (see
-  # #meta_data), under the keys Pakirko enabled for us. Pakirko silently drops
-  # any other field it does not know (carrier...), so everything the packer
-  # needs is also written out in three free-text fields, in Croatian:
+  # The carrier, locker, payment method and cash to collect go into meta_data
+  # (see #meta_data), under the keys Pakirko enabled for us. Everything the
+  # packer needs is also written out in three free-text fields, in Croatian:
   #
   #   order remark (max 255)        delivery method, cash to collect, start of the customer's note
   #   address_line_2 (max 255)      the recipient's name (the address has no name field), company,
@@ -41,11 +40,11 @@ module Pakirko
     end
 
     # Structured values for Pakirko's meta_data, under Pakirko's key names. The
-    # sender passes only the keys enabled for us (Pakirko::MetaData). Pakirko
-    # also enabled glsDeliveryPointId, which we do not need: no GLS delivery.
-    # Types and paymentMethod values are Pakirko's, see agent_docs/pakirko.md.
+    # sender passes only the keys enabled for us (Pakirko::MetaData). Types and
+    # allowed values are Pakirko's too, see agent_docs/pakirko.md.
     def meta_data
       {
+        "shippingMethod" => boxnow? ? "box-now" : "dpd",
         "boxNowLocationId" => (Integer(@order.pickup_point_id, 10, exception: false) if boxnow?),
         "paymentMethod" => cod? ? "cod" : "stripe",
         "codAmount" => ((@order.total / 100.0).round(2) if cod?) # euros, a number like unit_price

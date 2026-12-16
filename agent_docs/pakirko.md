@@ -38,24 +38,24 @@ Orders carry `meta_data`: named values under keys Pakirko enables **per client**
 returns `patterns` (the keys we may use, `*` is a wildcard) and `keys` (only the ones our orders already have;
 do not use it to decide what is allowed). `Pakirko::MetaData` caches the patterns for 10 minutes and
 `Pakirko::OrderPayload#meta_data` builds the values; only allowed keys are sent, because Pakirko refuses an
-order with any other. Enabled on our live client, in the format Pakirko gave us (2026-12-16):
+order with any other. Enabled on our live client, in the format Pakirko gave us (v2, 2026-12-16):
 
 | key | what we send |
 | --- | --- |
+| `shippingMethod` | `"box-now"` or `"dpd"` |
 | `boxNowLocationId` | number: the BOX NOW locker id from their map widget, e.g. `9328` (BOX NOW orders only) |
 | `paymentMethod` | `"stripe"` (card) or `"cod"` |
 | `codAmount` | number: euros to collect, e.g. `33.4` (cash on delivery only) |
-| `glsDeliveryPointId` | text; not sent, we do not offer GLS |
 
-`paymentMethod` must be one of: bacs, cheque, cod, corvuspay, erste, gift_card, manual, monri, paypal, prepaid,
-shopify_payments, stripe. The API does not check this: it also stored `"card"` and a locker id sent as text.
+`shippingMethod` must be one of: box-now, dpd, gls, pakirko. `paymentMethod` must be one of: bacs, cheque, cod,
+corvuspay, erste, gift_card, manual, monri, paypal, prepaid, shopify_payments, stripe. The API does not check the values: it also stored `"card"` and a locker id sent as text.
 
 If the allowed keys cannot be read, the order is not sent without them: the error shows on the order page and
-the 10-minute sync tries again. There is no key for the carrier, so DPD is only named in the free text.
+the 10-minute sync tries again.
 
 ## What the warehouse sees in the free-text fields (and why)
 
-Pakirko accepts only its documented fields and **silently drops everything else** (`carrier`...). So besides
+Pakirko accepts only its documented fields and **silently drops everything else**. So besides
 the meta data above, the delivery details are also written into the free-text fields that Pakirko stores and
 shows (`Pakirko::OrderPayload`):
 
@@ -93,7 +93,6 @@ transition and it starts working with no code change.
 
 ## Limits and what to ask Pakirko for
 
-- **How they tell a DPD order**, as there is no meta key for the carrier.
 - **Grant the transition to the Cancelled state**, so we can cancel after picking starts.
 - **Tracking numbers / carrier:** still not in the API, so the "shipped" email has no tracking link.
 - No webhooks: status comes from the 10-minute poll (Pakirko allows 120 requests/min; each run reads at most
@@ -106,5 +105,5 @@ enabled for each type. Sends no orders.
 
 Tested end to end against the acceptance API on 2026-12-14 (BOX NOW card order, DPD cash on delivery, resend,
 cancel, and the meta-data lookup); test data deleted afterwards. On 2026-12-16 the live
-API accepted and stored `boxNowLocationId` and `paymentMethod` on a BOX NOW test order; `codAmount` and
-`paymentMethod: "cod"` have not been tried on the API yet.
+API accepted and stored `shippingMethod`, `boxNowLocationId` and `paymentMethod` on a BOX NOW test order; the DPD and
+cash-on-delivery values have not been tried on the live API yet.
