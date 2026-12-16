@@ -3,7 +3,7 @@ module Fiscal
   #   cash on delivery          -> G (cash, collected by the courier)
   #   Stripe card / Apple Pay /
   #   Google Pay / Link card    -> K (card)
-  #   other Stripe methods      -> O (PayPal, Revolut Pay, ...)
+  #   other Stripe methods      -> O (Revolut Pay, ...)
   module PaymentCode
     module_function
 

@@ -23,8 +23,8 @@ class BundleDetailSerializer
     bundle.in_stock?
   end
 
-  attribute :lowest_price_30_days do |bundle|
-    bundle.lowest_price_last_30_days
+  attribute :reference_price do |bundle|
+    bundle.reference_price
   end
 
   attribute :stock_quantity do |bundle|

@@ -9,7 +9,7 @@ class FiscalReceipt < ApplicationRecord
   enum :kind, { sale: "sale", storno: "storno" }, suffix: true
   enum :status, { pending: "pending", fiscalized: "fiscalized" }
 
-  # K card, G cash (incl. cash on delivery), T bank transfer, O other (PayPal, Revolut Pay...)
+  # K card, G cash (incl. cash on delivery), T bank transfer, O other (Revolut Pay...)
   PAYMENT_CODES = %w[K G T O].freeze
   PAYMENT_LABELS = {
     "hr" => { "K" => "Kartica", "G" => "Gotovina", "T" => "Transakcijski račun", "O" => "Ostalo" },

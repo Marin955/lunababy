@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { routing } from '@/i18n/routing';
+import { localizePath } from '@/lib/page-paths';
 
 /** Canonical production origin; relative metadata URLs resolve against it. */
 export const SITE_URL = 'https://www.lunababy.eu';
@@ -20,10 +21,11 @@ export function ogLocale(locale: string): string {
 /**
  * A page's URL path in one locale, with the trailing slash the site serves
  * (next.config `trailingSlash: true`), so canonicals never point at a redirect.
- * `path` is the path after the locale prefix, e.g. '' for the home page or '/faq'.
+ * `path` is the English route after the locale prefix, e.g. '' for the home page or
+ * '/faq'; Croatian URLs are translated (lib/page-paths).
  */
 export function localePath(locale: string, path = ''): string {
-  return `/${locale}${path}/`;
+  return `/${locale}${localizePath(locale, path)}/`;
 }
 
 /**

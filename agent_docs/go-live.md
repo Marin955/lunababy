@@ -20,8 +20,8 @@ separate keys, webhooks and payment-method settings.
 3. **Secret key**: Developers → API keys → live *Secret key* (`sk_live_…`). A restricted key also works if it can
    write Checkout Sessions and Coupons, and read Payment Intents, Charges and Payment Method Configurations.
 4. **Payment methods**: after the deploy, in the Render shell: `bin/rails stripe:configure_payment_methods`
-   (cards, Apple Pay, Google Pay, Link, Revolut Pay, PayPal). PayPal and Revolut Pay may need their own approval in
-   live mode; Checkout simply hides them until approved.
+   (cards, Apple Pay, Google Pay, Link, Revolut Pay; everything else, including PayPal, is switched off). Revolut Pay may need its own
+   approval in live mode; Checkout simply hides it until approved.
 
 ## 2. Fiscalization (owner)
 

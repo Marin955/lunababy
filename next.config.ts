@@ -1,4 +1,5 @@
 import createNextIntlPlugin from 'next-intl/plugin';
+import { pageRedirects, pageRewrites } from './src/lib/page-paths';
 import { shopRedirects, shopRewrites } from './src/lib/shop-paths';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
@@ -8,12 +9,12 @@ const nextConfig = {
   images: {
     remotePatterns: [],
   },
-  // Croatian shop URLs (/hr/paketi/...): see src/lib/shop-paths.ts.
+  // Croatian URLs (/hr/paketi/..., /hr/o-nama): see src/lib/shop-paths.ts and src/lib/page-paths.ts.
   async redirects() {
-    return shopRedirects();
+    return [...shopRedirects(), ...pageRedirects()];
   },
   async rewrites() {
-    return shopRewrites();
+    return [...shopRewrites(), ...pageRewrites()];
   },
 };
 

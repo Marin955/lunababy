@@ -4,10 +4,9 @@ import { DEFAULT_OG_IMAGE, localeAlternates } from '@/lib/site-metadata';
 import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { company } from '@/lib/company';
-import CopyTextButton from './CopyTextButton';
 
 // Bump whenever the terms text changes.
-const TERMS_LAST_UPDATED = '2026-11-07';
+const TERMS_LAST_UPDATED = '2026-12-16';
 
 // Keep the page out of search results until the owner (ideally with a lawyer) approves the text (spec 005, O8).
 const TERMS_NOINDEX = true;
@@ -71,10 +70,6 @@ export default async function TermsPage({ params }: Props) {
     { label: t('seller.labels.phone'), value: company.phone, href: company.phone ? `tel:${company.phone.replace(/[^\d+]/g, '')}` : undefined },
     { label: t('seller.labels.hours'), value: company.hours ? company.hours[locale === 'hr' ? 'hr' : 'en'] : null },
   ].filter((row): row is { label: string; value: string; href?: string } => Boolean(row.value));
-
-  const recipient = [company.legalName ?? 'LunaBaby', company.address, company.email].filter(Boolean).join(', ');
-  const formLines = (t.raw('withdrawal.form.lines') as string[]).map((line) => line.replace('{recipient}', recipient));
-  const formText = formLines.join('\n');
 
   const sections: { id: string; title: string; body: ReactNode }[] = [
     {
@@ -140,36 +135,6 @@ export default async function TermsPage({ params }: Props) {
           {paragraphs('withdrawal').map((_, i) => (
             <p key={i}>{t.rich(`withdrawal.paragraphs.${i}`, { email, mail })}</p>
           ))}
-
-          <div className="rounded-xl bg-teal-pale/40 p-5">
-            <h3 className="mb-2 font-heading text-lg font-semibold text-text-dark">{t('withdrawal.goodwill.title')}</h3>
-            <p>
-              {t.rich('withdrawal.goodwill.text', {
-                returns: (chunks) => (
-                  <Link href="/returns" className={linkClass}>
-                    {chunks}
-                  </Link>
-                ),
-              })}
-            </p>
-          </div>
-
-          <div id="withdrawal-form" className="scroll-mt-24">
-            <h3 className="mb-2 font-heading text-lg font-semibold text-text-dark">{t('withdrawal.form.title')}</h3>
-            <p className="mb-4">{t('withdrawal.form.intro')}</p>
-            <div className="rounded-xl border border-gray-200 bg-white p-5">
-              <div className="space-y-3 text-sm text-text-dark select-all">
-                {formLines.map((line, i) => (
-                  <p key={i} className={i === 0 ? 'font-semibold' : undefined}>
-                    {line}
-                  </p>
-                ))}
-              </div>
-              <div className="mt-5">
-                <CopyTextButton text={formText} label={t('withdrawal.form.copy')} copiedLabel={t('withdrawal.form.copied')} />
-              </div>
-            </div>
-          </div>
         </>
       ),
     },

@@ -5,7 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import PaymentIcons from '@/components/layout/PaymentIcons';
 import { company } from '@/lib/company';
-import { TERMS_HREF, WITHDRAWAL_HREF } from '@/lib/constants';
+import { TERMS_HREF } from '@/lib/constants';
 
 // ≥ 44px tap targets on mobile come from vertical padding/min-height, not a bigger font.
 const linkClass =
@@ -45,9 +45,7 @@ export default function Footer() {
   const legalLinks = [
     { label: t('nav.about'), href: '/about' },
     { label: t('nav.terms'), href: TERMS_HREF },
-    { label: t('footer.withdrawal'), href: WITHDRAWAL_HREF },
     { label: t('nav.privacy'), href: '/privacy' },
-    { label: t('footer.disputes'), href: `${TERMS_HREF}#disputes` },
   ];
 
   // Only links the owner has configured; never the generic instagram.com / facebook.com.

@@ -33,8 +33,6 @@
       "socialFollow": "Pratite nas",
       "legalLinks": "Pravne informacije",
       "contactTitle": "Kontakt",
-      "withdrawal": "Raskid ugovora (14 dana)",
-      "disputes": "Rješavanje sporova",
       "paymentMethods": "Načini plaćanja",
       "oib": "OIB: {value}"
     },
@@ -51,7 +49,7 @@
       "subtitle": "Otkrijte naše ručno birane pakete vrhunskih proizvoda za bebe — savršeni za poklon ili prvi set za nove roditelje.",
       "cta": "Istražite pakete",
       "trustBadge1": "Besplatna dostava iznad 50 €",
-      "trustBadge2": "30 dana povrata",
+      "trustBadge2": "14 dana za povrat",
       "trustBadge3": "Sigurno plaćanje",
       "imageAlt": "Beba se igra pokraj LunaBaby kutije za kupanje"
     },
@@ -75,7 +73,7 @@
       "organic": "Pažljivo odabrani proizvodi",
       "organicDesc": "Svaki proizvod u paketu biramo s naglaskom na kvalitetu i nježne materijale",
       "easyReturns": "Jednostavni povrati",
-      "easyReturnsDesc": "30 dana za zamjenu ili povrat novca",
+      "easyReturnsDesc": "14 dana za zamjenu ili povrat novca",
       "safeTested": "Provjereni dobavljači",
       "safeTestedDesc": "Proizvode nabavljamo isključivo od dobavljača kojima vjerujemo"
     },
@@ -95,8 +93,8 @@
       "label": "Zašto kupovati kod nas",
       "shippingTitle": "Besplatna dostava od {amount}",
       "shippingDesc": "Za narudžbe unutar Hrvatske",
-      "returnsTitle": "30 dana za povrat",
-      "returnsDesc": "Produljujemo zakonsko pravo na raskid od 14 dana",
+      "returnsTitle": "14 dana za povrat",
+      "returnsDesc": "Bez navođenja razloga",
       "paymentTitle": "Sigurno plaćanje",
       "paymentDesc": "Kartica, Apple Pay, Google Pay i drugi načini, putem Stripea"
     }
@@ -115,7 +113,7 @@
     },
     "reviews": "recenzija",
     "addedToCart": "Dodano!",
-    "lowestPrice30Days": "Najniža cijena u posljednjih 30 dana: {price}",
+    "referencePrice": "Cijena na 16.11.: {price}",
     "stock": {
       "inStock": "Na zalihi",
       "lowStock": "{count, plural, one {Još samo # komad} few {Još samo # komada} other {Još samo # komada}}",
@@ -197,7 +195,6 @@
       "lastName": "Prezime",
       "email": "Email adresa",
       "phone": "Telefon",
-      "phonePlaceholder": "+385 9x xxx xxxx",
       "street": "Ulica i kućni broj",
       "streetPlaceholder": "npr. Ilica 123",
       "postalCode": "Poštanski broj",
@@ -230,7 +227,7 @@
     },
     "paymentCancelled": "Plaćanje je otkazano i narudžba nije poslana. Možete pokušati ponovo.",
     "redirecting": "Preusmjeravamo vas na sigurno plaćanje…",
-    "securePayment": "Plaćanje karticom, Apple Payom, Google Payom, Revolut Payom ili PayPalom preko sigurne Stripe stranice.",
+    "securePayment": "Plaćanje karticom, Apple Payom, Google Payom ili Revolut Payom preko sigurne Stripe stranice.",
     "submit": "Naruči i plati",
     "opensInNewTab": "(otvara se u novoj kartici)",
     "steps": {
@@ -284,9 +281,9 @@
   },
   "newsletter": {
     "title": "Pridružite se LunaBaby obitelji",
-    "description": "Pretplatite se na naš newsletter i ostvarite 10% popusta na prvu narudžbu.",
+    "description": "Pretplatite se na naš newsletter i među prvima saznajte za nove pakete.",
     "placeholder": "Vaša email adresa",
-    "success": "Hvala na pretplati! Provjerite svoj email za kod za popust.",
+    "success": "Hvala na pretplati! Javit ćemo vam se kad budemo imali novosti.",
     "error": "Unesite valjanu email adresu.",
     "privacyNote": "Poštujemo vašu privatnost. Odjava je moguća u bilo kojem trenutku."
   },
@@ -294,6 +291,13 @@
     "title": "O nama",
     "heroTitle": "Nježnost u svakom detalju",
     "heroSubtitle": "Pažljivo biramo svaki proizvod u našim paketima, s naglaskom na sigurnost i kvalitetu.",
+    "story": {
+      "title": "Naša priča",
+      "paragraphs": [
+        "LunaBaby je mlada tvrtka nastala iz jednostavne ideje: složiti poklon pakete za bebe koji su lijepi na prvi pogled i korisni svaki dan. Znamo koliko je izbor proizvoda za bebe velik i koliko vremena oduzima, pa smo taj dio posla odlučili preuzeti na sebe.",
+        "U svakom paketu spajamo pažljivo odabrane proizvode za hranjenje, kupanje ili spavanje koji se međusobno nadopunjuju. Kutije slažemo tako da su odmah spremne za darivanje, bilo da iznenađujete prijatelje koji čekaju bebu ili pripremate prve stvari za svoju. Tek smo na početku i svaki nam prijedlog pomaže da budemo bolji, zato nam se slobodno javite."
+      ]
+    },
     "ourValues": {
       "title": "Naše vrijednosti",
       "value1": {
@@ -315,11 +319,11 @@
       },
       {
         "question": "Koji načini plaćanja su dostupni?",
-        "answer": "Online plaćanje obrađuje Stripe. Prihvaćamo kartice Visa, Mastercard, Maestro i American Express te Apple Pay, Google Pay, Revolut Pay i PayPal. Podaci o vašoj kartici nikada ne prolaze kroz naše servere. Ako odaberete dostavu „Plaćanje pouzećem DPD”, narudžbu plaćate DPD kuriru pri preuzimanju."
+        "answer": "Online plaćanje obrađuje Stripe. Prihvaćamo kartice Visa, Mastercard, Maestro i American Express te Apple Pay, Google Pay i Revolut Pay. Podaci o vašoj kartici nikada ne prolaze kroz naše servere. Ako odaberete dostavu „Plaćanje pouzećem DPD”, narudžbu plaćate DPD kuriru pri preuzimanju."
       },
       {
         "question": "Koliko traje dostava?",
-        "answer": "Dostava DPD-om ili u BOX NOW paketomat unutar Hrvatske obično traje 1–2 radna dana. Narudžbe zaprimljene radnim danom do 14:00 šaljemo isti dan. Točni rokovi za svaki način dostave navedeni su na blagajni i na stranici Dostava."
+        "answer": "Dostava DPD-om ili u BOX NOW paketomat unutar Hrvatske obično traje 1–3 radna dana. Narudžbe zaprimljene radnim danom do 14:00 šaljemo isti dan. Točni rokovi za svaki način dostave navedeni su na blagajni i na stranici Dostava."
       },
       {
         "question": "Koliki su troškovi dostave?",
@@ -331,11 +335,11 @@
       },
       {
         "question": "Kakva je politika povrata?",
-        "answer": "Imate zakonsko pravo jednostrano raskinuti ugovor u roku od 14 dana od primitka paketa, bez navođenja razloga. Uz to nudimo i dobrovoljni rok od 30 dana za povrat ili zamjenu nekorištenih proizvoda u originalnom pakiranju. Novac vraćamo najkasnije 14 dana od primitka vaše izjave o raskidu. Troškove povratne dostave snosite vi, osim ako je pogreška naša. Sve pojedinosti nalaze se u Uvjetima poslovanja."
+        "answer": "Imate zakonsko pravo jednostrano raskinuti ugovor u roku od 14 dana od primitka paketa, bez navođenja razloga. Novac vraćamo najkasnije 14 dana od primitka vaše izjave o raskidu. Troškove povratne dostave snosite vi, osim ako je pogreška naša. Sve pojedinosti nalaze se u Uvjetima poslovanja."
       },
       {
         "question": "Kako mogu vratiti proizvod?",
-        "answer": "Pošaljite nam email na {email} ili nas nazovite na {phone} i navedite broj narudžbe. Možete koristiti obrazac za raskid iz Uvjeta poslovanja, ali nije obavezan. Javit ćemo vam adresu za povrat. Proizvod zapakirajte, po mogućnosti u originalnu ambalažu, i pošaljite ga najkasnije 14 dana nakon izjave o raskidu. Obavijestit ćemo vas kad povrat bude obrađen."
+        "answer": "Pošaljite nam email na {email} ili nas nazovite na {phone} i navedite broj narudžbe. Javit ćemo vam adresu za povrat. Proizvod zapakirajte, po mogućnosti u originalnu ambalažu, i pošaljite ga najkasnije 14 dana nakon izjave o raskidu. Obavijestit ćemo vas kad povrat bude obrađen."
       },
       {
         "question": "Mogu li prilagoditi sadržaj paketa?",
@@ -376,30 +380,19 @@
     "title": "Politika povrata",
     "overview": {
       "title": "Pregled",
-      "description": "Želimo da budete potpuno zadovoljni kupnjom. Zato uz zakonsko pravo na jednostrani raskid ugovora u roku od 14 dana nudimo i dobrovoljni rok od 30 dana za povrat ili zamjenu. Dobrovoljni rok je dodatak zakonskom pravu i ni na koji ga način ne umanjuje."
+      "description": "Želimo da budete potpuno zadovoljni kupnjom. Ako vam paket ne odgovara, možete ga vratiti u roku od 14 dana od primitka, bez navođenja razloga."
     },
     "legal": {
       "title": "Zakonsko pravo na raskid ugovora (14 dana)",
       "description": "U roku od 14 dana od dana kad preuzmete paket možete raskinuti ugovor bez navođenja razloga. Proizvod smijete otvoriti i pregledati onoliko koliko je potrebno da utvrdite njegovu prirodu, obilježja i funkcioniranje. Novac, uključujući trošak standardne dostave do vas, vraćamo najkasnije 14 dana od primitka vaše izjave o raskidu.",
-      "link": "Sve pojedinosti i obrazac za raskid nalaze se u <link>Uvjetima poslovanja</link>."
-    },
-    "conditions": {
-      "title": "Uvjeti dobrovoljnog povrata (do 30 dana)",
-      "note": "Ovi uvjeti vrijede za povrat nakon isteka zakonskog roka od 14 dana. U prvih 14 dana vrijede zakonska pravila opisana gore.",
-      "items": [
-        "Proizvod nam javite za povrat unutar 30 dana od primitka narudžbe.",
-        "Proizvod mora biti nekorišten i u originalnom pakiranju.",
-        "Sve originalne oznake i etikete moraju biti neoštećene.",
-        "Proizvod ne smije biti pran, nošen ni na bilo koji način korišten.",
-        "Uz povrat navedite broj narudžbe ili priložite račun."
-      ]
+      "link": "Sve pojedinosti nalaze se u <link>Uvjetima poslovanja</link>."
     },
     "process": {
       "title": "Postupak povrata",
       "steps": [
         {
           "title": "Javite nam se",
-          "description": "Pošaljite email na {email} ili nas nazovite na {phone} i navedite broj narudžbe. Za zakonski raskid možete koristiti obrazac iz Uvjeta poslovanja, ali nije obavezan."
+          "description": "Pošaljite email na {email} ili nas nazovite na {phone} i navedite broj narudžbe."
         },
         {
           "title": "Primite upute",
@@ -418,11 +411,11 @@
     "refund": {
       "title": "Povrat novca",
       "description": "Novac vraćamo bez odgađanja, a najkasnije u roku od 14 dana od dana kad primimo vašu izjavu o raskidu, istim načinom plaćanja koji ste koristili pri kupnji. Povrat možemo zadržati dok ne zaprimimo proizvod ili dokaz da ste ga poslali. Kod plaćanja karticom banci može trebati još nekoliko radnih dana da iznos bude vidljiv na vašem računu.",
-      "shippingCosts": "Kod raskida u zakonskom roku od 14 dana vraćamo i trošak dostave do vas, u iznosu najjeftinije standardne dostave. Kod dobrovoljnog povrata nakon 14 dana trošak dostave ne vraćamo. Troškove povratne dostave snosite vi, osim ako je pogreška naša (pogrešan, oštećen ili neispravan proizvod) — tada sve troškove snosimo mi."
+      "shippingCosts": "Uz cijenu proizvoda vraćamo i trošak dostave do vas, u iznosu najjeftinije standardne dostave. Troškove povratne dostave snosite vi, osim ako je pogreška naša (pogrešan, oštećen ili neispravan proizvod) — tada sve troškove snosimo mi."
     },
     "exchange": {
       "title": "Zamjena proizvoda",
-      "description": "Ako paket želite zamijeniti za drugi, javite nam se i rado ćemo pomoći. Troškove slanja zamjenskog paketa snosimo mi, a šaljemo ga u roku od 1–2 radna dana od primitka vašeg povrata."
+      "description": "Ako paket želite zamijeniti za drugi, javite nam se u roku od 14 dana od primitka i rado ćemo pomoći. Troškove slanja zamjenskog paketa snosimo mi, a šaljemo ga u roku od 1–2 radna dana od primitka vašeg povrata."
     },
     "exceptions": {
       "title": "Iznimke",
@@ -579,7 +572,7 @@
     },
     "returns": {
       "title": "Povrati | LunaBaby",
-      "description": "Pravo na raskid ugovora u 14 dana i dobrovoljni povrat ili zamjena u 30 dana u LunaBaby trgovini."
+      "description": "Povrat i zamjena u roku od 14 dana od primitka paketa u LunaBaby trgovini."
     },
     "contact": {
       "title": "Kontakt | LunaBaby",
@@ -942,14 +935,13 @@
       "title": "Cijene",
       "paragraphs": [
         "Sve cijene iskazane su u eurima (EUR) i konačne su. Trošak dostave nije uključen u cijenu proizvoda; prikazan je na blagajni prije plaćanja.",
-        "Kod sniženja uz sniženu cijenu prikazujemo i najnižu cijenu proizvoda u posljednjih 30 dana prije sniženja.",
         "Cijene se mogu mijenjati. Za vašu narudžbu vrijedi cijena prikazana u trenutku kad ste je poslali."
       ]
     },
     "payment": {
       "title": "Plaćanje",
       "paragraphs": [
-        "Narudžbu plaćate online pri naručivanju ili, ako odaberete dostavu „Plaćanje pouzećem DPD”, DPD kuriru pri preuzimanju paketa. Online plaćanje obrađuje Stripe, ovlašteni pružatelj platnih usluga. Možete platiti karticom (Visa, Mastercard, Maestro, American Express), Apple Payem, Google Payem, Revolut Payem ili PayPalom. Koji su načini dostupni, može ovisiti o vašem uređaju i pregledniku.",
+        "Narudžbu plaćate online pri naručivanju ili, ako odaberete dostavu „Plaćanje pouzećem DPD”, DPD kuriru pri preuzimanju paketa. Online plaćanje obrađuje Stripe, ovlašteni pružatelj platnih usluga. Možete platiti karticom (Visa, Mastercard, Maestro, American Express), Apple Payem, Google Payem ili Revolut Payem. Koji su načini dostupni, može ovisiti o vašem uređaju i pregledniku.",
         "Podatke o kartici upisujete izravno na zaštićenoj Stripeovoj stranici. Oni nikada ne prolaze kroz naše servere i ne pohranjujemo ih.",
         "Iznos se tereti u trenutku plaćanja. Ako narudžbu ne možemo isporučiti, vraćamo cijeli iznos istim načinom plaćanja."
       ]
@@ -966,33 +958,11 @@
       "title": "Pravo na jednostrani raskid ugovora",
       "paragraphs": [
         "Kao potrošač imate pravo jednostrano raskinuti ugovor u roku od 14 dana, bez navođenja razloga, u skladu sa Zakonom o zaštiti potrošača i Direktivom 2011/83/EU. Rok počinje teći danom kad vi ili osoba koju ste odredili (a koja nije prijevoznik) preuzmete robu. Ako narudžba stiže u više pošiljaka, rok teče od preuzimanja posljednje.",
-        "Za raskid nam pošaljite jasnu izjavu, primjerice emailom na <mail>{email}</mail>. Možete koristiti obrazac u nastavku, ali to nije obavezno. Rok je poštovan ako izjavu pošaljete prije njegova isteka.",
+        "Za raskid nam pošaljite jasnu izjavu, primjerice emailom na <mail>{email}</mail>. Rok je poštovan ako izjavu pošaljete prije njegova isteka.",
         "Nakon raskida vraćamo vam sve što ste platili, uključujući trošak dostave do vas (osim dodatnog troška ako ste odabrali dostavu skuplju od najjeftinije standardne), bez odgađanja, a najkasnije 14 dana od dana kad primimo vašu izjavu. Novac vraćamo istim načinom plaćanja koji ste koristili, osim ako izričito ne dogovorimo drukčije, i za to ne naplaćujemo nikakvu naknadu. Povrat možemo zadržati dok ne zaprimimo robu ili dokaz da ste je poslali, ovisno o tome što bude prije.",
         "Robu nam pošaljite bez odgađanja, a najkasnije 14 dana od dana kad ste nam poslali izjavu o raskidu. Izravne troškove povrata robe snosite vi. Odgovarate samo za umanjenu vrijednost robe nastalu rukovanjem koje nije bilo potrebno da biste utvrdili njezinu prirodu, obilježja i funkcioniranje.",
         "Pravo na raskid ne vrijedi za zapečaćenu robu koja nije prikladna za povrat zbog zaštite zdravlja ili higijenskih razloga, ako je pečat otvoren nakon isporuke."
-      ],
-      "goodwill": {
-        "title": "Dobrovoljni povrat u 30 dana",
-        "text": "Uz zakonsko pravo nudimo i dobrovoljni rok od 30 dana od preuzimanja za povrat ili zamjenu nekorištene robe u originalnom pakiranju. Taj rok produljuje zakonsko pravo, a ne zamjenjuje ga: u prvih 14 dana uvijek vrijede zakonska pravila opisana gore. Uvjeti i postupak opisani su na stranici <returns>Povrati</returns>."
-      },
-      "form": {
-        "title": "Obrazac za jednostrani raskid ugovora",
-        "intro": "Ispunite i pošaljite ovaj obrazac samo ako želite jednostrano raskinuti ugovor. Tekst možete kopirati i zalijepiti u email.",
-        "copy": "Kopiraj tekst",
-        "copied": "Kopirano",
-        "lines": [
-          "OBRAZAC ZA JEDNOSTRANI RASKID UGOVORA",
-          "Primatelj: {recipient}",
-          "Ovim izjavljujem/izjavljujemo (*) da jednostrano raskidam/raskidamo (*) ugovor o kupnji sljedeće robe:",
-          "Broj narudžbe:",
-          "Datum narudžbe (*) / datum primitka (*):",
-          "Ime i prezime potrošača:",
-          "Adresa potrošača:",
-          "Potpis potrošača (samo ako se obrazac šalje na papiru):",
-          "Datum:",
-          "(*) Precrtajte ili izbrišite nepotrebno."
-        ]
-      }
+      ]
     },
     "warranty": {
       "title": "Odgovornost za nedostatke i jamstvo",

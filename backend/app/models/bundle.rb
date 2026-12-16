@@ -30,16 +30,14 @@ class Bundle < ApplicationRecord
     active && computed_stock_quantity > 0
   end
 
-  LOWEST_PRICE_WINDOW = 30.days
+  # The product page shows what the box cost on this day ("Cijena na 16.11.").
+  REFERENCE_PRICE_DATE = Date.new(2026, 11, 16)
 
-  # Lowest price the bundle was sold at during the last 30 days, including the current price.
-  # The price in effect when the window opened counts too, even if it was set earlier.
-  def lowest_price_last_30_days
-    window_start = LOWEST_PRICE_WINDOW.ago
-    in_window = price_changes.where(created_at: window_start..).pluck(:price)
-    before_window = price_changes.where(created_at: ...window_start).order(created_at: :desc).pick(:price)
-
-    [price, *in_window, before_window].compact.min
+  # The price in effect at the end of REFERENCE_PRICE_DATE (Croatian time), or nil
+  # for a box that was not on sale yet.
+  def reference_price
+    end_of_day = REFERENCE_PRICE_DATE.in_time_zone("Europe/Zagreb").end_of_day
+    price_changes.where(created_at: ..end_of_day).order(created_at: :desc).pick(:price)
   end
 
   private

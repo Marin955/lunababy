@@ -1,3 +1,6 @@
+> Update 2026-12-16: the owner says the sign is homemade by **3M Craft Studio** (Croatia). Shop texts name them instead of
+> "Magda i Darko" and show no brand ("Proizvođač"). The research below predates that.
+
 # Wooden cloud door sign "Shhh… baby sleeping – please knock softly" (handmade, Croatia)
 
 Category: **decorative article – NOT a toy.** It is not intended for children to play with. GPSR still applies (consumer product), so manufacturer name and address plus warnings in Croatian are needed.

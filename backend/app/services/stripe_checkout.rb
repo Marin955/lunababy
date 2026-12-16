@@ -40,6 +40,8 @@ class StripeCheckout
   def session_params
     params = {
       mode: "payment",
+      # Checkout otherwise offers everything enabled in the Stripe account.
+      excluded_payment_method_types: [ "paypal" ],
       locale: order.language,
       customer_email: order.customer_email,
       client_reference_id: order.order_number,

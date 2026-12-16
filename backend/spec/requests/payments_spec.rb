@@ -39,6 +39,7 @@ RSpec.describe "Stripe payments", type: :request do
         expect(params[:shipping_options].first.dig(:shipping_rate_data, :fixed_amount, :amount)).to eq(350)
         expect(params[:metadata][:order_id]).to eq(order.id)
         expect(params[:locale]).to eq("hr")
+        expect(params[:excluded_payment_method_types]).to eq([ "paypal" ])
         expect(params[:success_url]).to include("/hr/order-confirmation/?order=#{order.order_number}&session_id={CHECKOUT_SESSION_ID}")
         expect(params[:cancel_url]).to include("cancelled_order=#{order.id}")
         expect(params[:success_url]).not_to include("buyer@example.com")
