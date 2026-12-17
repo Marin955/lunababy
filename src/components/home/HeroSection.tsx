@@ -16,11 +16,13 @@ export default function HeroSection() {
   const tButtons = useTranslations('common.buttons');
 
   return (
-    <section className="relative isolate overflow-hidden bg-warm-white flex items-end xl:items-center min-h-[calc(100svh-4rem)] max-h-[960px] sm:min-h-[calc(75vw+300px)] sm:max-h-none xl:min-h-0 xl:h-[clamp(640px,45vw,860px)]">
+    <section className="relative isolate overflow-hidden bg-warm-white flex items-end xl:items-center [--hero-h:min(100svh-64px,960px)] min-h-(--hero-h) sm:min-h-[calc(75vw+300px)] xl:min-h-0 xl:h-[clamp(640px,45vw,860px)]">
       {/* Phones: the photo covers the hero and the copy sits on a bottom scrim.
           Tablets: the photo spans the top at its own 4:3 size and the copy sits below it.
-          From xl: the photo is anchored right at full height and fades into warm-white on the left. */}
-      <div className="absolute inset-0 -z-10 sm:bottom-auto sm:aspect-[1446/1087] xl:bottom-0 xl:left-auto">
+          From xl: the photo is anchored right at full height and fades into warm-white on the left.
+          Below xl the photo's size never depends on the copy, and the copy's top padding stops it at
+          the gradient: with enlarged phone text the hero grows downwards, not up over the baby's face. */}
+      <div className="absolute inset-x-0 top-0 h-(--hero-h) -z-10 sm:h-auto sm:aspect-[1446/1087] xl:bottom-0 xl:left-auto">
         <Image
           src={HERO_IMAGE}
           alt={t('imageAlt')}
@@ -43,7 +45,7 @@ export default function HeroSection() {
         />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 pt-24 pb-8 sm:pb-12 xl:py-16 w-full">
+      <div className="relative max-w-7xl mx-auto px-6 pt-[calc(var(--hero-h)*0.48)] pb-8 sm:pt-[58vw] sm:pb-12 xl:py-16 w-full">
         <div className="max-w-xl xl:max-w-lg">
           <h1 className="font-heading text-[2rem] sm:text-5xl lg:text-6xl font-semibold text-text-dark leading-[1.15] sm:leading-tight mb-3 sm:mb-5">
             {t('title')}
